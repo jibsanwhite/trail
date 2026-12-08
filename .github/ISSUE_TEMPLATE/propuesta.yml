@@ -1,0 +1,33 @@
+name: Propuesta
+description: Una idea o una mejora
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Trail evita dependencias y mantiene el análisis determinista. Si tu propuesta pide lo contrario, explica qué se gana.
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué problema resuelve
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Propuesta
+      description: Qué cambia y dónde (formato, análisis, web, MCP).
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+  - type: checkboxes
+    id: encaje
+    attributes:
+      label: Encaje
+      options:
+        - label: No añade dependencias
+        - label: Mantiene el análisis determinista
+        - label: Requiere cambiar el formato trail/1 (indicaría trail/2)

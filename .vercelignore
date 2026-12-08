@@ -1,0 +1,14 @@
+# Trail en Vercel es solo web estática: nada de esto hace falta publicarlo.
+# Ojo: guide.md NO se ignora, la pestaña Guía lo descarga.
+server.mjs
+tools/
+tests/
+node_modules/
+.git/
+.github/
+CHANGELOG.md
+CONTRIBUTING.md
+SECURITY.md
+AI.md
+LICENSE
+boards/proyectos-*.json

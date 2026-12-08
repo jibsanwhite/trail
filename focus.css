@@ -1,0 +1,181 @@
+/* focus.css — ventana de una casilla: editor a la izquierda, dependencias a la derecha.
+   Se abre desde la cabecera de la casilla o desde su menú, y se puede cerrar sin
+   tocar la pestaña original. */
+.focusBody{height:100vh;height:100dvh;overflow:hidden;background:#f8f8f5}
+.focusTop{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px 18px;background:#fff;border-bottom:1px solid var(--line)}
+.focusHead{min-width:0;flex:1 1 240px}
+.focusKicker{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;font-weight:720;color:var(--muted)}
+.focusTop h1{margin:3px 0 2px;font-size:19px;line-height:1.2;letter-spacing:-.6px;font-weight:680;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.focusSub{margin:0;font-size:12px;color:var(--muted)}
+.focusActions{display:flex;gap:8px;flex:none;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+/* La regla móvil de style.css oculta la etiqueta del estado en la cabecera de
+   la pizarra; en esta ventana sí se muestra, porque aquí importa saber si hay
+   cambios sin guardar. */
+.focusTop .saveState{font-size:12px;gap:6px}
+
+/* Cuerpo: dos columnas en escritorio, apiladas en el móvil. */
+.focusBody2{display:grid;grid-template-columns:minmax(310px,360px) 1fr;height:calc(100dvh - 78px)}
+.focusEditor{display:flex;flex-direction:column;gap:11px;padding:16px 18px 20px;background:#fff;border-right:1px solid var(--line);overflow:auto}
+.focusEditing{margin:0;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:#6c5a94;background:#f1ecfa;border-radius:7px;padding:5px 8px;font-weight:700}
+.focusField{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);font-weight:600}
+.focusField>span{letter-spacing:.3px}
+.focusField input,.focusField select,.focusField textarea{font:inherit;font-size:14px;font-weight:500;color:var(--ink);background:#fcfcfb;border:1px solid #d8d4df;border-radius:9px;padding:9px 10px;width:100%;min-width:0}
+.focusField textarea{resize:vertical;line-height:1.45}
+.focusField input:focus,.focusField select:focus,.focusField textarea:focus{outline:2px solid #b9a6dd;outline-offset:1px;background:#fff}
+.focusRow{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.focusError{margin:0;font-size:12.5px;color:#8f2f2f;background:#fdecec;border:1px solid #f2cfcf;border-radius:8px;padding:8px 10px}
+.focusSaveRow{display:flex;gap:9px;margin-top:2px}
+.focusSaveRow .btn{flex:1}
+.focusHint{margin:0;font-size:11.5px;line-height:1.45;color:var(--muted)}
+
+/* ── Subpasos: micropasos dentro de la casilla ── */
+.focusSteps{display:flex;flex-direction:column;gap:7px;border:1px solid #e2ddec;border-radius:11px;padding:10px 11px;background:#fbfafe}
+.focusStepsHead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:640;color:var(--muted)}
+.focusStepsCount{font-size:11px;font-variant-numeric:tabular-nums;color:#6c5a94;font-weight:700}
+.focusStepsBar{height:6px;border-radius:99px;background:#e8e4f0;overflow:hidden}
+.focusStepsBar span{display:block;height:100%;width:0;background:#8f78bc;border-radius:99px;transition:width .15s}
+.focusStepsList{display:flex;flex-direction:column;gap:3px;max-height:230px;overflow:auto}
+.focusStep{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);background:#fff;border:1px solid #e6e2ee;border-radius:8px;padding:5px 7px}
+.focusStep input{width:16px;height:16px;flex:none;accent-color:#7a5fae;margin:0}
+.focusStepText{flex:1;min-width:0;line-height:1.35;overflow-wrap:anywhere}
+.focusStep.done .focusStepText{color:var(--muted);text-decoration:line-through}
+.focusStepDel{appearance:none;border:0;background:none;color:#b0a9bd;font-size:16px;line-height:1;padding:0 2px;cursor:pointer;flex:none}
+.focusStepDel:hover{color:#8f2f2f}
+.focusStepAdd{display:flex;gap:6px}
+.focusStepAdd input{flex:1;min-width:0;font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid #d8d4df;border-radius:8px;padding:7px 9px}
+.focusStepAdd .btn{flex:none;padding:6px 10px;font-size:12px}
+.focusStepsFoot{display:flex;justify-content:flex-end}
+.focusStepUse{appearance:none;border:0;background:none;padding:0;font:inherit;font-size:11.5px;font-weight:640;color:#5b4090;cursor:pointer}
+.focusStepUse:hover{text-decoration:underline}
+.focusStepUse:disabled{color:#b3aec0;cursor:default;text-decoration:none}
+.focusStepsHint{margin:0;font-size:11px;line-height:1.4;color:var(--muted)}
+.focusStepsEmpty{margin:0;font-size:12px;color:var(--muted);line-height:1.4}
+.focusCard .focusStepsPill{align-self:flex-start;margin-top:auto;font-size:10px;font-weight:700;color:#5b4090;background:#efe9fa;border-radius:99px;padding:1px 7px}
+.focusCard .progressBar+.focusStepsPill{margin-top:4px}
+
+.focusMap{display:flex;flex-direction:column;min-width:0;min-height:0}
+.focusMapTitle{margin:0;padding:10px 16px;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid #eceae6;background:#fafaf7;font-weight:720}
+.focusStage{position:relative;flex:1;min-height:0;overflow:auto;background-color:#f8f8f5;background-image:radial-gradient(circle,#cfcfd4 1px,transparent 1.2px);background-size:20px 20px}
+.focusWorld{position:absolute;left:0;top:0;transform-origin:0 0}
+.focusWires{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible}
+.focusWires .wire{fill:none;stroke:#82769a;stroke-width:2}
+.focusWires .wireText{font:600 10px/1 system-ui,sans-serif;fill:#6f6383}
+.focusCard{position:absolute;width:212px;min-height:104px;background:#fff;border:1px solid #d2ced6;border-radius:12px;padding:11px 13px;box-shadow:0 3px 8px #32303d0b;display:flex;flex-direction:column;gap:5px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.focusCard:focus-visible{outline:2px solid #6b4fa0;outline-offset:2px}
+.focusCard:hover{border-color:#a18bc1;box-shadow:0 0 0 2px #a18bc122,0 4px 12px #32303d14}
+.focusCard.root{border-color:#8f78bc;box-shadow:0 0 0 2px #a18bc12e,0 4px 12px #32303d14}
+.focusCard.editing{border-color:#6b4fa0;box-shadow:0 0 0 3px #6b4fa02e}
+.focusCard .typeTag{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;border-radius:6px;color:var(--color);background:var(--tint);font-size:10px;letter-spacing:.6px;text-transform:uppercase;padding:2px 6px;font-weight:700}
+.focusCard h2{margin:0;font-size:13.5px;line-height:17px;font-weight:660;letter-spacing:-.3px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+.focusCard .statusPill{align-self:flex-start;margin-top:auto}
+.focusCard .progressBar{width:100%}
+.focusEmpty{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-size:14px;color:var(--muted);text-align:center;max-width:320px;line-height:1.5}
+.focusFail{color:#8f2f2f}
+
+/* ── Camino al futuro: requisitos, desbloqueos y siguiente paso ── */
+.focusFuture{flex:none;max-height:42%;display:flex;flex-direction:column;border-top:1px solid #e4e1ec;background:#fff}
+.focusFutureHead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 16px 0}
+.focusFutureHead h2{margin:0;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);font-weight:720}
+.focusFutureMeta{font-size:10.5px;color:var(--muted);flex:none}
+.focusFutureBody{overflow:auto;padding:7px 16px 12px;display:flex;flex-direction:column;gap:8px}
+.focusFutureEmpty{margin:0;font-size:12px;color:var(--muted);line-height:1.45}
+.futureCols{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}
+.futureCol{min-width:0}
+.futureCol h3{margin:0 0 4px;font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:#8a8298;font-weight:700}
+.futureList{display:flex;flex-direction:column;gap:2px}
+.futureStep{display:flex;align-items:center;gap:7px;border-radius:6px;padding:2px 4px}
+.futureStep.critical{background:#f4eefb}
+.futureDot{width:7px;height:7px;border-radius:50%;flex:none;background:#b9b3c4}
+.futureDot[data-status="hecho"]{background:#4c9c6a}
+.futureDot[data-status="en-curso"]{background:#c08a2e}
+.futureDot[data-status="bloqueado"]{background:#b74b4b}
+.futureName{appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;font-size:12px;font-weight:560;color:var(--ink);text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.futureName:hover{text-decoration:underline}
+.futurePill{flex:none;font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;color:#7a7288;background:#f1eff4;border-radius:99px;padding:1px 6px}
+.futureNext{margin:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px}
+.futureNextTag{font-size:9.5px;letter-spacing:.6px;text-transform:uppercase;font-weight:720;color:#4d3a75;background:#ece4f8;border-radius:5px;padding:2px 6px}
+.futureNextBtn{appearance:none;border:0;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:640;color:#5b4090;cursor:pointer;text-align:left}
+.futureNextBtn:hover{text-decoration:underline}
+.futureChain,.futureWarn{margin:0;font-size:11.5px;line-height:1.45;color:#6f6a78}
+.futureChainTag{font-weight:700;color:#8a8298;margin-right:6px;text-transform:uppercase;font-size:9.5px;letter-spacing:.6px}
+.futureWarn{color:#8f2f2f;background:#fdecec;border:1px solid #f2cfcf;border-radius:7px;padding:6px 8px}
+/* Panel de análisis: flota sobre la vista, no altera la rejilla del editor */
+.focusAssist{position:fixed;right:16px;bottom:16px;z-index:40;width:min(430px,calc(100vw - 32px));max-height:62vh;display:flex;flex-direction:column;background:#fff;border:1px solid #d9d3e4;border-radius:14px;box-shadow:0 14px 38px #2f2b3a26,0 2px 6px #2f2b3a14;overflow:hidden}
+.focusAssist[hidden]{display:none}
+.focusAssistHead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 8px;border-bottom:1px solid #eeeaf3;background:#faf8fd}
+.focusAssistHead h2{margin:0;font-size:12px;font-weight:720;letter-spacing:-.2px;color:#4d3a75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.assistClose{appearance:none;border:0;background:none;font-size:20px;line-height:1;padding:0 4px;color:#8a8298;cursor:pointer;flex:none}
+.assistClose:hover{color:#4d3a75}
+.focusAssistBody{padding:10px 12px;overflow:auto;display:flex;flex-direction:column;gap:9px}
+.assistMeter{display:flex;align-items:center;gap:8px;font-size:11px;color:#6f6a78}
+.assistMeterLabel{flex:none;font-weight:640}
+.assistTrack{flex:1;height:7px;border-radius:99px;background:#eceae6;overflow:hidden;min-width:40px}
+.assistFill{display:block;height:100%;border-radius:99px;background:#b74b4b}
+.assistFill[data-tone="mid"]{background:#c08a2e}
+.assistFill[data-tone="ok"]{background:#4c9c6a}
+.assistMeterNum{flex:none;font-variant-numeric:tabular-nums;font-weight:700;color:#4a4652}
+.assistList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.assistItem{position:relative;padding:5px 8px 5px 22px;font-size:12px;line-height:1.45;color:#43404a;background:#f7f6f3;border-radius:7px}
+.assistItem::before{content:"";position:absolute;left:8px;top:10px;width:6px;height:6px;border-radius:50%;background:#b9b3c4}
+.assistItem[data-tone="warn"]{background:#fdf1f1;color:#7d3535}
+.assistItem[data-tone="warn"]::before{background:#b74b4b}
+.assistItem[data-tone="ok"]{background:#f0f8f2;color:#356b48}
+.assistItem[data-tone="ok"]::before{background:#4c9c6a}
+.assistItem[data-tone="sug"]{background:#f5f1fc;color:#4a3a6b}
+.assistItem[data-tone="sug"]::before{background:#8f78bc}
+.assistSug h3{margin:0 0 4px;font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:#8a8298;font-weight:720}
+.assistEmpty{margin:0;font-size:12px;color:var(--muted)}
+.focusAssistFoot{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:9px 12px;border-top:1px solid #eeeaf3;background:#fbfaf8}
+.focusAssistNote{font-size:10.5px;line-height:1.35;color:var(--muted);flex:1;min-width:140px}
+@media(max-width:820px){
+  .focusBody2{display:block;overflow:auto;height:calc(100dvh - 96px)}
+  .focusEditor{border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+  .focusStage{height:64dvh}
+  .focusMap{height:auto}
+  .focusFuture{max-height:none}
+  .futureCols{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .focusTop{flex-direction:column;padding:11px 13px}
+  .focusActions{width:100%;flex-wrap:wrap}
+  .focusActions .btn{flex:1}
+  .focusActions .saveState{flex:0 0 100%;order:-1}
+  .focusBody2{height:calc(100dvh - 132px)}
+  .focusRow{grid-template-columns:1fr}
+}
+
+/* Abrir otra casilla del subárbol en su propia ventana */
+.focusCardOpen{position:absolute;top:7px;right:7px;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;color:#a49caf;background:#fff;border:1px solid #e2dee7;opacity:0;transition:opacity .12s,color .12s,border-color .12s;cursor:pointer}
+.focusCardOpen svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.focusCard:hover .focusCardOpen,.focusCard:focus-within .focusCardOpen,.focusCardOpen:focus-visible{opacity:1}
+.focusCardOpen:hover{color:#6b4fa0;border-color:#c3b2df;background:#f7f3fd}
+@media(hover:none){.focusCardOpen{opacity:1}}
+.focusCard .typeTag{padding-right:30px}
+
+/* Barra del mapa con las acciones de añadir */
+.focusMapBar{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 16px;border-bottom:1px solid #eceae6;background:#fafaf7}
+.focusMapBar .focusMapTitle{padding:4px 0;border-bottom:0;background:transparent;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.focusMapActions{display:flex;gap:6px;flex:none}
+.focusMapActions .btn{min-height:28px;padding:4px 9px;font-size:12px;white-space:nowrap}
+@media(max-width:600px){
+  .focusMapBar{flex-wrap:wrap;padding:6px 10px}
+  .focusMapActions{width:100%}
+  .focusMapActions .btn{flex:1}
+}
+
+/* Vínculo de la casilla con su proceso (la receta de la que sale la ejecución) */
+.focusProc{border:1px solid #e2ddf0;background:#faf7ff;border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.focusProcHead{display:flex;align-items:baseline;gap:8px;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#6c5a94;font-weight:700}
+.focusProcHead strong{font-size:13px;text-transform:none;letter-spacing:-.2px;color:var(--ink);font-weight:650}
+.focusProcBody{display:flex;flex-direction:column;gap:7px}
+.focusProcNote{margin:0;font-size:12px;line-height:1.45;color:var(--muted)}
+.focusProcBody .btn{align-self:flex-start;min-height:30px;padding:5px 10px;font-size:12px}
+
+/* Historial de la casilla: copias guardadas en este navegador, con restauración */
+.focusHist{border:1px solid #e2ddf0;background:#fbfaff;border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.focusHistBody{display:flex;flex-direction:column;gap:5px;max-height:190px;overflow:auto}
+.histRow{display:flex;align-items:center;gap:8px;font-size:12px;padding:4px 6px;border-radius:7px}
+.histRow:hover{background:#f3eefe}
+.histRow time{color:var(--muted);min-width:96px}
+.histRow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.histRow .btn{min-height:26px;padding:2px 8px;font-size:11px}

@@ -1,0 +1,29 @@
+# Dependencias
+node_modules/
+package-lock.json
+
+# Datos locales del servidor MCP
+data/
+
+# Tableros privados: el repo público solo lleva el tablero de ejemplo.
+boards/proyectos-*.json
+boards/privado-*.json
+
+# Salidas y temporales
+*.log
+mcp/.env
+*.tmp
+.DS_Store
+Thumbs.db
+proyectos.md
+.trail-release.json
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Briefs internos: no se publican en el repo ni en Vercel
+docs/prompt-muse.md
+
+deploy-panel.sh

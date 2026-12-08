@@ -1,0 +1,33 @@
+# Trail — tablero independiente del contenedor de Hermes.
+# Portátil: copia este directorio a otro VPS y ejecuta `docker compose up -d --build`.
+services:
+  trail:
+    build: .
+    image: trail-board:0.21.0
+    container_name: trail
+    restart: unless-stopped
+
+    # Publica solo en loopback: la exposición privada la hace Tailscale Serve.
+    ports:
+      - "127.0.0.1:8791:8080"
+
+    # Límite de memoria: el VPS es pequeño y Hermes ya consume lo suyo.
+    mem_limit: 128m
+    memswap_limit: 128m
+
+    # Los tableros y procesos salen del host, así el MCP de Hermes y el
+    # tablero ven exactamente los mismos datos. Solo lectura: el tablero nunca
+    # escribe; quien escribe es el MCP.
+    volumes:
+      - ./boards:/usr/share/nginx/html/boards:ro
+      - ./processes:/usr/share/nginx/html/processes:ro
+
+    read_only: false
+    security_opt:
+      - no-new-privileges:true
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"

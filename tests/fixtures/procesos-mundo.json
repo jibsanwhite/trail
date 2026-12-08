@@ -1,0 +1,1636 @@
+{
+  "procesos": [
+    {
+      "format": "trail/proceso/2",
+      "key": "cafeteria-apertura",
+      "title": "Apertura de cafetería",
+      "description": "Procedimiento de hostelería.",
+      "owner": "",
+      "every": "diario",
+      "input": "Local cerrado con llaves y turno asignado",
+      "output": "Barra lista, máquina caliente y caja con fondo",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Puesta a punto",
+          "steps": [
+            {
+              "text": "Encender máquina de espresso y dejar calentar 15 min",
+              "check": true
+            },
+            {
+              "text": "Montar vitrina y comprobar fecha de la bollería",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Caja y sala",
+          "steps": [
+            {
+              "text": "Contar fondo de caja y registrarlo",
+              "check": true
+            },
+            {
+              "text": "Revisar limpieza de mesas y baños",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "panaderia-horneado",
+      "title": "Horneado del pan del día",
+      "description": "Procedimiento de alimentación.",
+      "owner": "",
+      "every": "diario",
+      "input": "Masa fermentada del turno de noche",
+      "output": "Pan horneado, enfriado y etiquetado por lote",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Preparación",
+          "steps": [
+            {
+              "text": "Comprobar fermentación antes de formar",
+              "check": false
+            },
+            {
+              "text": "Formar y colocar en latas",
+              "check": false
+            }
+          ]
+        },
+        {
+          "name": "Horneado",
+          "steps": [
+            {
+              "text": "Hornear según tabla por tipo de pan",
+              "check": false
+            },
+            {
+              "text": "Comprobar temperatura interna",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Salida",
+          "steps": [
+            {
+              "text": "Enfriar en rejilla antes de empaquetar",
+              "check": false
+            },
+            {
+              "text": "Etiquetar lote y fecha de consumo",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "restaurante-cierre",
+      "title": "Cierre de restaurante",
+      "description": "Procedimiento de hostelería.",
+      "owner": "",
+      "every": "diario",
+      "input": "Último servicio terminado",
+      "output": "Cocina limpia, caja cerrada y neveras a temperatura",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Cocina",
+          "steps": [
+            {
+              "text": "Apagar equipos y limpiar plancha",
+              "check": false
+            },
+            {
+              "text": "Guardar y etiquetar elaboraciones",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Caja",
+          "steps": [
+            {
+              "text": "Cuadrar caja con el sistema",
+              "check": false
+            },
+            {
+              "text": "Guardar el cierre firmado",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "hotel-checkin",
+      "title": "Check-in de huésped",
+      "description": "Procedimiento de turismo.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Reserva confirmada y habitación limpia",
+      "output": "Huésped alojado con documentación registrada",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Recepción",
+          "steps": [
+            {
+              "text": "Verificar reserva y documento de identidad",
+              "check": true
+            },
+            {
+              "text": "Registrar huésped según normativa",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Entrega",
+          "steps": [
+            {
+              "text": "Explicar servicios y horarios",
+              "check": false
+            },
+            {
+              "text": "Entregar llave o tarjeta",
+              "check": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "clinica-esterilizacion",
+      "title": "Esterilización de instrumental",
+      "description": "Procedimiento de salud.",
+      "owner": "",
+      "every": "diario",
+      "input": "Instrumental usado del día",
+      "output": "Instrumental esterilizado y trazado por lote",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Limpieza",
+          "steps": [
+            {
+              "text": "Lavar y secar el instrumental",
+              "check": false
+            },
+            {
+              "text": "Comprobar integridad de cada pieza",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Esterilizado",
+          "steps": [
+            {
+              "text": "Cargar autoclave y registrar ciclo",
+              "check": true
+            },
+            {
+              "text": "Archivar etiqueta del lote",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "farmacia-recepcion",
+      "title": "Recepción de pedido en farmacia",
+      "description": "Procedimiento de salud.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Pedido del mayorista en mostrador",
+      "output": "Mercancía colocada y caducidades registradas",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Control",
+          "steps": [
+            {
+              "text": "Contar bultos contra el albarán",
+              "check": true
+            },
+            {
+              "text": "Comprobar caducidades y cadena de frío",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Colocación",
+          "steps": [
+            {
+              "text": "Colocar por orden de caducidad",
+              "check": false
+            },
+            {
+              "text": "Registrar faltas y devoluciones",
+              "check": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "taller-diagnostico",
+      "title": "Diagnóstico de avería",
+      "description": "Procedimiento de automoción.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Vehículo recibido con síntoma descrito",
+      "output": "Presupuesto con causa identificada y aprobado",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Recepción",
+          "steps": [
+            {
+              "text": "Anotar síntoma del cliente tal cual",
+              "check": false
+            },
+            {
+              "text": "Revisar historial del vehículo",
+              "check": false
+            }
+          ]
+        },
+        {
+          "name": "Diagnóstico",
+          "steps": [
+            {
+              "text": "Conectar equipo de diagnosis y leer códigos",
+              "check": true
+            },
+            {
+              "text": "Verificar la causa antes de presupuestar",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Salida",
+          "steps": [
+            {
+              "text": "Enviar presupuesto y esperar aprobación",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "lavanderia-ciclo",
+      "title": "Ciclo de lavado industrial",
+      "description": "Procedimiento de servicios.",
+      "owner": "",
+      "every": "diario",
+      "input": "Ropa clasificada por color y tejido",
+      "output": "Ropa limpia, seca y empaquetada por cliente",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Clasificación",
+          "steps": [
+            {
+              "text": "Separar por color y temperatura",
+              "check": true
+            },
+            {
+              "text": "Marcar bolsa con cliente",
+              "check": false
+            }
+          ]
+        },
+        {
+          "name": "Proceso",
+          "steps": [
+            {
+              "text": "Cargar máquina y dosificar según carga",
+              "check": false
+            },
+            {
+              "text": "Secar y comprobar manchas",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Entrega",
+          "steps": [
+            {
+              "text": "Empaquetar y etiquetar",
+              "check": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "peluqueria-apertura",
+      "title": "Apertura de peluquería",
+      "description": "Procedimiento de servicios.",
+      "owner": "",
+      "every": "diario",
+      "input": "Local cerrado y agenda del día",
+      "output": "Sillón listo, instrumental desinfectado y caja abierta",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Preparación",
+          "steps": [
+            {
+              "text": "Desinfectar herramientas",
+              "check": true
+            },
+            {
+              "text": "Revisar agenda y confirmar citas",
+              "check": false
+            }
+          ]
+        },
+        {
+          "name": "Caja",
+          "steps": [
+            {
+              "text": "Contar fondo y abrir caja",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "gimnasio-apertura",
+      "title": "Apertura de gimnasio",
+      "description": "Procedimiento de deporte.",
+      "owner": "",
+      "every": "diario",
+      "input": "Sala cerrada tras turno de noche",
+      "output": "Máquinas revisadas y vestuarios limpios",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Sala",
+          "steps": [
+            {
+              "text": "Comprobar máquinas y pesos",
+              "check": true
+            },
+            {
+              "text": "Encender luces y climatización",
+              "check": false
+            }
+          ]
+        },
+        {
+          "name": "Higiene",
+          "steps": [
+            {
+              "text": "Limpiar vestuarios y reponer",
+              "check": false
+            },
+            {
+              "text": "Registrar incidencias de mantenimiento",
+              "check": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "veterinaria-consulta",
+      "title": "Consulta veterinaria",
+      "description": "Procedimiento de salud.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Mascota con historia abierta",
+      "output": "Diagnóstico, tratamiento explicado y cita de control",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Recepción",
+          "steps": [
+            {
+              "text": "Pesar al animal y anotar",
+              "check": true
+            },
+            {
+              "text": "Actualizar historia y vacunas",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Consulta",
+          "steps": [
+            {
+              "text": "Explorar y registrar hallazgos",
+              "check": false
+            },
+            {
+              "text": "Explicar tratamiento al dueño",
+              "check": false
+            }
+          ]
+        },
+        {
+          "name": "Salida",
+          "steps": [
+            {
+              "text": "Agendar control y entregar receta",
+              "check": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "optica-entrega",
+      "title": "Entrega de gafas graduadas",
+      "description": "Procedimiento de salud.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Gafas montadas y receta vigente",
+      "output": "Gafas ajustadas y cliente conforme",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Verificación",
+          "steps": [
+            {
+              "text": "Comprobar graduación respecto a receta",
+              "check": true
+            },
+            {
+              "text": "Revisar montura sin defectos",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Ajuste",
+          "steps": [
+            {
+              "text": "Ajustar al cliente y explicar cuidado",
+              "check": false
+            },
+            {
+              "text": "Registrar entrega y garantía",
+              "check": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "imprenta-pretiro",
+      "title": "Preparación de tirada",
+      "description": "Procedimiento de industria gráfica.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Arte final aprobado por el cliente (c)",
+      "output": "Plancha lista y prueba de color validada",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Preimpresión",
+          "steps": [
+            {
+              "text": "Comprobar sangres y resolución",
+              "check": true
+            },
+            {
+              "text": "Generar prueba y aprobarla con cliente",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Máquina",
+          "steps": [
+            {
+              "text": "Ajustar registro y color",
+              "check": false
+            },
+            {
+              "text": "Imprimir pliego de muestra",
+              "check": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "logistica-carga",
+      "title": "Carga de camión",
+      "description": "Procedimiento de logística.",
+      "owner": "",
+      "every": "diario",
+      "input": "Pedidos preparados del día",
+      "output": "Camión cargado, sellado y documentado",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Verificación",
+          "steps": [
+            {
+              "text": "Contar bultos contra hoja de carga",
+              "check": true
+            },
+            {
+              "text": "Comprobar etiquetas y destinos",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Carga",
+          "steps": [
+            {
+              "text": "Cargar por orden de reparto inverso",
+              "check": false
+            },
+            {
+              "text": "Sellar y fotografiar el cierre",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "ecommerce-envio",
+      "title": "Preparación de envío online",
+      "description": "Procedimiento de comercio electrónico.",
+      "owner": "",
+      "every": "diario",
+      "input": "Pedido pagado y confirmado",
+      "output": "Paquete cerrado, etiquetado y con seguimiento",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Picking",
+          "steps": [
+            {
+              "text": "Localizar producto y verificar referencia",
+              "check": true
+            },
+            {
+              "text": "Revisar estado del artículo",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Empaque",
+          "steps": [
+            {
+              "text": "Embalar y pesar",
+              "check": false
+            },
+            {
+              "text": "Generar etiqueta y registrar seguimiento",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "contabilidad-cierre-mes",
+      "title": "Cierre contable del mes",
+      "description": "Procedimiento de finanzas.",
+      "owner": "",
+      "every": "mensual",
+      "input": "Facturas y extractos del mes recibidos",
+      "output": "Balance cuadrado y conciliación firmada",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Conciliación",
+          "steps": [
+            {
+              "text": "Conciliar banco con libro",
+              "check": true
+            },
+            {
+              "text": "Revisar facturas sin asiento",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Cierre",
+          "steps": [
+            {
+              "text": "Registrar asientos de ajuste",
+              "check": false
+            },
+            {
+              "text": "Cuadrar balance y archivar",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "rrhh-contratacion",
+      "title": "Contratación de personal",
+      "description": "Procedimiento de recursos humanos.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Puesto aprobado y presupuesto asignado",
+      "output": "Contrato firmado y alta en seguridad social",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Selección",
+          "steps": [
+            {
+              "text": "Verificar referencias y documentos",
+              "check": true
+            },
+            {
+              "text": "Confirmar oferta por escrito",
+              "check": false
+            }
+          ]
+        },
+        {
+          "name": "Alta",
+          "steps": [
+            {
+              "text": "Firmar contrato y anexos",
+              "check": true
+            },
+            {
+              "text": "Tramitar alta antes del primer día",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "marketing-campana",
+      "title": "Lanzamiento de campaña",
+      "description": "Procedimiento de marketing.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Objetivo, público y presupuesto definidos",
+      "output": "Campaña publicada y medición configurada",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Preparación",
+          "steps": [
+            {
+              "text": "Redactar mensaje y creatividades",
+              "check": false
+            },
+            {
+              "text": "Revisar ortografía y enlaces",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Lanzamiento",
+          "steps": [
+            {
+              "text": "Configurar medición y píxel",
+              "check": true
+            },
+            {
+              "text": "Publicar y verificar en vivo",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "soporte-ti-incidencia",
+      "title": "Atención de incidencia TI",
+      "description": "Procedimiento de tecnología.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Ticket abierto con descripción y usuario",
+      "output": "Incidencia resuelta y usuario conforme",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Diagnóstico",
+          "steps": [
+            {
+              "text": "Reproducir el fallo antes de tocar nada",
+              "check": true
+            },
+            {
+              "text": "Identificar causa raíz",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Resolución",
+          "steps": [
+            {
+              "text": "Aplicar arreglo en entorno de prueba",
+              "check": false
+            },
+            {
+              "text": "Verificar con el usuario",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Cierre",
+          "steps": [
+            {
+              "text": "Documentar la causa en la base de conocimiento",
+              "check": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "software-release",
+      "title": "Publicación de versión de software",
+      "description": "Procedimiento de tecnología.",
+      "owner": "",
+      "every": "semanal",
+      "input": "Cambios fusionados y revisados",
+      "output": "Versión etiquetada y desplegada con CI en verde",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Verificación",
+          "steps": [
+            {
+              "text": "Pasar pruebas y análisis estáticos",
+              "check": true
+            },
+            {
+              "text": "Revisar cambios pendientes de otros",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Publicación",
+          "steps": [
+            {
+              "text": "Subir versión y changelog",
+              "check": false
+            },
+            {
+              "text": "Etiquetar y desplegar",
+              "check": false
+            },
+            {
+              "text": "Comprobar que producción responde",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "seguridad-copias",
+      "title": "Copia de seguridad y prueba de restauración",
+      "description": "Procedimiento de tecnología.",
+      "owner": "",
+      "every": "semanal",
+      "input": "Datos del día disponibles",
+      "output": "Copia cifrada fuera del equipo y restauración probada",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Copia",
+          "steps": [
+            {
+              "text": "Ejecutar la copia y comprobar el registro",
+              "check": true
+            },
+            {
+              "text": "Sacar la copia del equipo",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Prueba",
+          "steps": [
+            {
+              "text": "Restaurar en entorno aparte",
+              "check": true
+            },
+            {
+              "text": "Anotar fecha y resultado",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "limpieza-oficina",
+      "title": "Limpieza de oficina",
+      "description": "Procedimiento de servicios.",
+      "owner": "",
+      "every": "diario",
+      "input": "Oficina cerrada al público",
+      "output": "Oficina limpia y consumibles repuestos",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Zonas",
+          "steps": [
+            {
+              "text": "Limpiar mesas y suelos",
+              "check": false
+            },
+            {
+              "text": "Desinfectar baños",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Cierre",
+          "steps": [
+            {
+              "text": "Reponer consumibles",
+              "check": false
+            },
+            {
+              "text": "Cerrar y activar alarma",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "jardineria-mantenimiento",
+      "title": "Mantenimiento de jardín",
+      "description": "Procedimiento de servicios.",
+      "owner": "",
+      "every": "mensual",
+      "input": "Jardín con calendario de temporada",
+      "output": "Jardín despejado, regado y residuos retirados",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Trabajo",
+          "steps": [
+            {
+              "text": "Podar según temporada",
+              "check": false
+            },
+            {
+              "text": "Revisar riego y filtros",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Cierre",
+          "steps": [
+            {
+              "text": "Retirar restos",
+              "check": false
+            },
+            {
+              "text": "Registrar incidencias de plagas",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "catering-montaje",
+      "title": "Montaje de catering",
+      "description": "Procedimiento de hostelería.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Menú confirmado y número de comensales",
+      "output": "Servicio montado, caliente y con personal asignado",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Carga",
+          "steps": [
+            {
+              "text": "Comprobar menú y cantidades",
+              "check": true
+            },
+            {
+              "text": "Cargar frío y caliente por separado",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Montaje",
+          "steps": [
+            {
+              "text": "Montar buffet y comprobar temperaturas",
+              "check": true
+            },
+            {
+              "text": "Asignar posiciones al personal",
+              "check": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "eventos-montaje",
+      "title": "Montaje de evento",
+      "description": "Procedimiento de eventos.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Plano y plan de montaje aprobados",
+      "output": "Espacio montado, probado y con seguridad revisada",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Montaje",
+          "steps": [
+            {
+              "text": "Montar según plano",
+              "check": false
+            },
+            {
+              "text": "Comprobar sonido y luces",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Seguridad",
+          "steps": [
+            {
+              "text": "Revisar salidas y extintores",
+              "check": true
+            },
+            {
+              "text": "Confirmar limpieza final",
+              "check": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "transporte-ruta",
+      "title": "Planificación de ruta",
+      "description": "Procedimiento de transporte.",
+      "owner": "",
+      "every": "diario",
+      "input": "Entregas del día confirmadas",
+      "output": "Ruta asignada, documentada y con combustible suficiente",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Planificación",
+          "steps": [
+            {
+              "text": "Agrupar entregas por zona",
+              "check": true
+            },
+            {
+              "text": "Comprobar documentación del vehículo",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Salida",
+          "steps": [
+            {
+              "text": "Revisar neumáticos y niveles",
+              "check": false
+            },
+            {
+              "text": "Confirmar ruta al conductor",
+              "check": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "agro-siembra",
+      "title": "Preparación de siembra",
+      "description": "Procedimiento de agricultura.",
+      "owner": "",
+      "every": "por temporada",
+      "input": "Parcela preparada y semilla disponible",
+      "output": "Siembra realizada con densidad y humedad correctas",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Suelo",
+          "steps": [
+            {
+              "text": "Analizar humedad antes de sembrar",
+              "check": true
+            },
+            {
+              "text": "Comprobar drenaje",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Siembra",
+          "steps": [
+            {
+              "text": "Calibrar sembradora",
+              "check": false
+            },
+            {
+              "text": "Registrar parcela, fecha y variedad",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "construccion-colado",
+      "title": "Colado de hormigón",
+      "description": "Procedimiento de construcción.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Encofrado armado y revisado",
+      "output": "Hormigón colado, curado y ensayos solicitados",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Antes",
+          "steps": [
+            {
+              "text": "Revisar armado y cotas",
+              "check": true
+            },
+            {
+              "text": "Comprobar que el encofrado está limpio",
+              "check": false
+            }
+          ]
+        },
+        {
+          "name": "Colado",
+          "steps": [
+            {
+              "text": "Colar en capas y vibrar",
+              "check": false
+            },
+            {
+              "text": "Tomar probetas para ensayo",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Después",
+          "steps": [
+            {
+              "text": "Curar y proteger 7 días",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "electricidad-cuadro",
+      "title": "Cambio de cuadro eléctrico",
+      "description": "Procedimiento de servicios técnicos.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Corte de suministro autorizado",
+      "output": "Cuadro nuevo montado, probado y etiquetado",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Montaje",
+          "steps": [
+            {
+              "text": "Cortar y verificar ausencia de tensión",
+              "check": true
+            },
+            {
+              "text": "Montar y cablear el cuadro",
+              "check": false
+            }
+          ]
+        },
+        {
+          "name": "Prueba",
+          "steps": [
+            {
+              "text": "Medir aislamiento y disparo diferencial",
+              "check": true
+            },
+            {
+              "text": "Etiquetar circuitos",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "fontaneria-fuga",
+      "title": "Reparación de fuga",
+      "description": "Procedimiento de servicios técnicos.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Fuga localizada y acceso disponible",
+      "output": "Fuga reparada, sin fugas y presión restablecida",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Reparación",
+          "steps": [
+            {
+              "text": "Cerrar agua y vaciar tramo",
+              "check": false
+            },
+            {
+              "text": "Reparar y sustituir piezas dañadas",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Prueba",
+          "steps": [
+            {
+              "text": "Abrir agua y comprobar presión",
+              "check": true
+            },
+            {
+              "text": "Secar y revisar ausencia de humedad",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "climatizacion-recarga",
+      "title": "Recarga de equipo de climatización",
+      "description": "Procedimiento de servicios técnicos.",
+      "owner": "",
+      "every": "por temporada",
+      "input": "Equipo instalado y cliente con aviso de mantenimiento",
+      "output": "Equipo cargado, probado y con registro de gas",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Control",
+          "steps": [
+            {
+              "text": "Revisar fugas antes de cargar",
+              "check": true
+            },
+            {
+              "text": "Comprobar que el circuito está vacío",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Carga",
+          "steps": [
+            {
+              "text": "Cargar gas según placa",
+              "check": true
+            },
+            {
+              "text": "Registrar cantidad y presiones",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "joyeria-taller",
+      "title": "Reparación de joya",
+      "description": "Procedimiento de artesanía.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Joya admitida con descripción y fotografía (c)",
+      "output": "Joya reparada, pesada y entregada con resguardo",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Recepción",
+          "steps": [
+            {
+              "text": "Fotografiar y pesar antes",
+              "check": true
+            },
+            {
+              "text": "Firmar resguardo con el cliente",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Taller",
+          "steps": [
+            {
+              "text": "Reparar y comprobar piezas y cierres",
+              "check": false
+            },
+            {
+              "text": "Limpiar y pulir",
+              "check": false
+            }
+          ]
+        },
+        {
+          "name": "Entrega",
+          "steps": [
+            {
+              "text": "Pesar de nuevo y registrar diferencia",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "sastreria-arreglo",
+      "title": "Arreglo de prenda",
+      "description": "Procedimiento de artesanía.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Prenda admitida con medidas y plazo",
+      "output": "Prenda ajustada y probada por el cliente",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Preparación",
+          "steps": [
+            {
+              "text": "Tomar medidas y marcar ajustes",
+              "check": false
+            },
+            {
+              "text": "Comprobar que la tela permite el arreglo",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Entrega",
+          "steps": [
+            {
+              "text": "Probar la prenda con el cliente",
+              "check": true
+            },
+            {
+              "text": "Cobrar y devolver la original",
+              "check": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "carpinteria-mueble",
+      "title": "Fabricación de mueble a medida",
+      "description": "Procedimiento de artesanía.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Plano y medidas del espacio aprobados",
+      "output": "Mueble montado, nivelado y sin holguras",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Fabricación",
+          "steps": [
+            {
+              "text": "Cortar y lijar piezas",
+              "check": true
+            },
+            {
+              "text": "Montar en seco y comprobar",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Instalación",
+          "steps": [
+            {
+              "text": "Nivelar y fijar a pared",
+              "check": false
+            },
+            {
+              "text": "Revisar cajones y puertas",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "fotografia-sesion",
+      "title": "Sesión fotográfica",
+      "description": "Procedimiento de creativo.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Fecha, localización y referencias acordadas",
+      "output": "Sesión realizada con copia de respaldo de las fotos",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Preparación",
+          "steps": [
+            {
+              "text": "Comprobar baterías, tarjetas y respaldo",
+              "check": true
+            },
+            {
+              "text": "Revisar iluminación del lugar",
+              "check": false
+            }
+          ]
+        },
+        {
+          "name": "Sesión",
+          "steps": [
+            {
+              "text": "Disparar en RAW y revisar enfoque",
+              "check": true
+            },
+            {
+              "text": "Copiar a dos destinos antes de irse",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "bodega-recepcion",
+      "title": "Recepción de mercancía en bodega",
+      "description": "Procedimiento de comercio.",
+      "owner": "",
+      "every": "diario",
+      "input": "Camión en muelle y orden de compra",
+      "output": "Mercancía contada, ubicada y registrada",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Descarga",
+          "steps": [
+            {
+              "text": "Contar contra pedido y anotar faltas",
+              "check": true
+            },
+            {
+              "text": "Comprobar temperaturas si aplica",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Ubicación",
+          "steps": [
+            {
+              "text": "Ubicar por rotación (FIFO)",
+              "check": false
+            },
+            {
+              "text": "Registrar en el sistema",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "supermercado-reposicion",
+      "title": "Reposición de estantería",
+      "description": "Procedimiento de comercio.",
+      "owner": "",
+      "every": "diario",
+      "input": "Palés del día en almacén",
+      "output": "Estantería llena, rotada y sin huecos",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Reposición",
+          "steps": [
+            {
+              "text": "Retirar lo que caduca primero y rotar",
+              "check": true
+            },
+            {
+              "text": "Reponer desde almacén",
+              "check": false
+            }
+          ]
+        },
+        {
+          "name": "Control",
+          "steps": [
+            {
+              "text": "Comprobar etiquetas y precios",
+              "check": true
+            },
+            {
+              "text": "Anotar faltas para pedido",
+              "check": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "biblioteca-devolucion",
+      "title": "Devolución de préstamo",
+      "description": "Procedimiento de cultura.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Documento devuelto por usuario",
+      "output": "Préstamo cerrado y ejemplar reubicado",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Registro",
+          "steps": [
+            {
+              "text": "Comprobar estado del ejemplar",
+              "check": true
+            },
+            {
+              "text": "Cerrar el préstamo en el sistema",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Reubicación",
+          "steps": [
+            {
+              "text": "Colocar en su estante por signatura",
+              "check": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "escuela-excursion",
+      "title": "Salida escolar",
+      "description": "Procedimiento de educación.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Autorizaciones firmadas y ratios cubiertos (c)",
+      "output": "Salida realizada con lista controlada y regreso confirmado",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Antes",
+          "steps": [
+            {
+              "text": "Revisar autorizaciones y alergias",
+              "check": true
+            },
+            {
+              "text": "Comprobar botiquín y teléfonos",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Durante",
+          "steps": [
+            {
+              "text": "Contar asistentes en cada cambio de lugar",
+              "check": true
+            },
+            {
+              "text": "Registrar incidencias",
+              "check": false
+            }
+          ]
+        },
+        {
+          "name": "Después",
+          "steps": [
+            {
+              "text": "Confirmar entrega de cada alumno",
+              "check": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "trail/proceso/2",
+      "key": "ong-entrega",
+      "title": "Entrega de ayuda a familia",
+      "description": "Procedimiento de tercer sector.",
+      "owner": "",
+      "every": "por servicio",
+      "input": "Familia registrada y caso valorado",
+      "output": "Ayuda entregada con comprobante y seguimiento",
+      "requires": [],
+      "phases": [
+        {
+          "name": "Verificación",
+          "steps": [
+            {
+              "text": "Confirmar situación y requisitos",
+              "check": true
+            },
+            {
+              "text": "Evitar duplicados en el sistema",
+              "check": true
+            }
+          ]
+        },
+        {
+          "name": "Entrega",
+          "steps": [
+            {
+              "text": "Entregar y firmar recibí",
+              "check": true
+            },
+            {
+              "text": "Programar seguimiento",
+              "check": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

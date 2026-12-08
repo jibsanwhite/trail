@@ -1,0 +1,195 @@
+{
+  "format": "trail/1",
+  "key": "trail-evolution",
+  "title": "Evolución y Automejora de Trail",
+  "nodes": [
+    {
+      "id": "e01",
+      "type": "task",
+      "status": "hecho",
+      "progress": 100,
+      "title": "Guía de Uso Autoactualizable",
+      "notes": "Apartado en la interfaz que documenta automáticamente las funciones y guías de uso a medida que se añaden mejoras.",
+      "owner": "Trail",
+      "links": [],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "e02",
+      "type": "task",
+      "status": "hecho",
+      "progress": 100,
+      "title": "Módulo de Grafos y Camino al Futuro",
+      "notes": "Implementación de route.js para cálculo determinista de prerrequisitos, caminos críticos y cierre transitivo.",
+      "owner": "Trail",
+      "links": [],
+      "x": 280,
+      "y": 0
+    },
+    {
+      "id": "e03",
+      "type": "task",
+      "status": "en-curso",
+      "progress": 50,
+      "title": "Sincronización Automática con GitHub",
+      "notes": "Automatización de git commit & push cada 5 casillas completadas tras pasar tests y validación.",
+      "owner": "Trail",
+      "links": [],
+      "x": 560,
+      "y": 0
+    },
+    {
+      "id": "e04",
+      "type": "task",
+      "status": "hecho",
+      "progress": 100,
+      "title": "Autodiagnóstico de Limitaciones",
+      "notes": "Script de autodiagnóstico para detectar cuellos de botella y proponer nuevas casillas de mejora.",
+      "owner": "Trail",
+      "links": [],
+      "x": 280,
+      "y": 200
+    },
+    {
+      "id": "e05",
+      "type": "task",
+      "status": "en-curso",
+      "progress": 20,
+      "title": "Integración con MetaMCP Multiproveedor",
+      "notes": "Pasarela segura con MetaMCP y registro de auditoría en audit.log para acceso de múltiples IAs.",
+      "owner": "Trail",
+      "links": [],
+      "x": 560,
+      "y": 200
+    },
+    {
+      "id": "e06",
+      "type": "task",
+      "status": "idea",
+      "progress": 0,
+      "title": "Generador Automático de Siguiente Etapa",
+      "notes": "Extensión de automejora.mjs para proyectar y autogenerar las casillas del siguiente ciclo al cerrar el actual.",
+      "owner": "Trail",
+      "links": [],
+      "x": 840,
+      "y": 0
+    },
+    {
+      "id": "e07",
+      "type": "task",
+      "status": "idea",
+      "progress": 0,
+      "title": "Vista Gráfica del Camino al Futuro en Focus",
+      "notes": "Renderizado visual interactivo del árbol de prerrequisitos y camino crítico dentro de la ventana de detalle (focus.html).",
+      "owner": "Trail",
+      "links": [],
+      "x": 840,
+      "y": 200
+    },
+    {
+      "id": "e08",
+      "type": "task",
+      "status": "idea",
+      "progress": 0,
+      "title": "Auditoría Interactiva de Cambios por IA",
+      "notes": "Panel en la interfaz para revisar en tiempo real qué casillas modificó cada IA a través del servidor MCP.",
+      "owner": "Trail",
+      "links": [],
+      "x": 1120,
+      "y": 100
+    },
+    {
+      "id": "e09",
+      "type": "task",
+      "status": "idea",
+      "progress": 0,
+      "title": "Historial de Cambios y Deshacer (Undo)",
+      "notes": "Registro automático de instantáneas locales en localStorage y panel de historial con botón para revertir cambios al instante.",
+      "owner": "Trail",
+      "links": [],
+      "x": 1120,
+      "y": 280
+    },
+    {
+      "id": "e10",
+      "type": "task",
+      "status": "hecho",
+      "progress": 100,
+      "title": "Análisis y pregunta IA por casilla",
+      "notes": "Panel \"Analizar casilla\": madurez 0-100, hallazgos por reglas y propuestas. Botón para copiar la pregunta con el contexto real de la casilla y pegarla en cualquier IA. Lógica en assist.js, probada en Node, sin red ni claves.",
+      "owner": "Trail",
+      "links": [],
+      "x": 120,
+      "y": 640
+    },
+    {
+      "id": "e11",
+      "type": "task",
+      "status": "hecho",
+      "progress": 100,
+      "title": "Tipos de interacción predefinidos en las flechas",
+      "notes": "El editor de conexiones ofrece un selector con las relaciones habituales (depende de, bloquea, siguiente ciclo, prerrequisito, deriva de, completa) que rellena el texto de la flecha y deja editarlo a mano. La etiqueta sigue siendo texto libre: el formato trail/1 no cambia y el análisis no la interpreta. Documentado en la guía y cubierto por tests/tipos-flecha.test.mjs.",
+      "owner": "Trail",
+      "links": [],
+      "x": 120,
+      "y": 820
+    }
+  ],
+  "edges": [
+    {
+      "id": "ed1",
+      "from": "e03",
+      "to": "e01",
+      "label": "depende de"
+    },
+    {
+      "id": "ed2",
+      "from": "e04",
+      "to": "e02",
+      "label": "depende de"
+    },
+    {
+      "id": "ed3",
+      "from": "e05",
+      "to": "e02",
+      "label": "depende de"
+    },
+    {
+      "id": "ed4",
+      "from": "e06",
+      "to": "e03",
+      "label": "depende de"
+    },
+    {
+      "id": "ed5",
+      "from": "e07",
+      "to": "e02",
+      "label": "depende de"
+    },
+    {
+      "id": "ed6",
+      "from": "e08",
+      "to": "e05",
+      "label": "depende de"
+    },
+    {
+      "id": "ed7",
+      "from": "e09",
+      "to": "e01",
+      "label": "depende de"
+    },
+    {
+      "id": "x10",
+      "from": "e10",
+      "to": "e02",
+      "label": "usa el grafo"
+    },
+    {
+      "id": "x11",
+      "from": "e11",
+      "to": "e01",
+      "label": "documentada en la guía"
+    }
+  ]
+}

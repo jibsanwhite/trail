@@ -1,0 +1,419 @@
+{
+  "format": "trail/1",
+  "name": "Trail",
+  "tagline": "Tablero de proyectos en formato trail/1",
+  "version": "0.25.0",
+  "features": [
+    {
+      "id": "pizarra",
+      "label": "Pizarra de casillas con flechas",
+      "since": "0.1.0"
+    },
+    {
+      "id": "tabla",
+      "label": "Tabla del mapa",
+      "since": "0.1.0"
+    },
+    {
+      "id": "analisis",
+      "label": "Análisis del mapa",
+      "since": "0.1.0"
+    },
+    {
+      "id": "mover",
+      "label": "Mover casillas",
+      "since": "0.1.0"
+    },
+    {
+      "id": "redimensionar",
+      "label": "Redimensionar casillas",
+      "since": "0.2.0"
+    },
+    {
+      "id": "conectar",
+      "label": "Conectar y editar conexiones",
+      "since": "0.1.0"
+    },
+    {
+      "id": "menu-casilla",
+      "label": "Menú de la casilla",
+      "since": "0.2.0"
+    },
+    {
+      "id": "organizar",
+      "label": "Organizar el espacio en columnas de dependencias",
+      "since": "0.4.0"
+    },
+    {
+      "id": "expandir",
+      "label": "Botón expandir de cada casilla",
+      "since": "0.4.0"
+    },
+    {
+      "id": "guia",
+      "label": "Guía integrada",
+      "since": "0.2.0"
+    },
+    {
+      "id": "dependientes",
+      "label": "Ventana de dependientes",
+      "since": "0.2.0"
+    },
+    {
+      "id": "exportar",
+      "label": "Exportar y compartir",
+      "since": "0.1.0"
+    },
+    {
+      "id": "mcp",
+      "label": "Servidor MCP",
+      "since": "0.1.0"
+    },
+    {
+      "id": "automejora",
+      "label": "Automejora y versiones",
+      "since": "0.2.0"
+    },
+    {
+      "id": "bitacora",
+      "label": "Bitácora de la evolución",
+      "since": "0.3.0"
+    },
+    {
+      "id": "editor-casilla",
+      "label": "Editor en la ventana de la casilla",
+      "since": "0.5.0"
+    },
+    {
+      "id": "panel-plegable",
+      "label": "Panel lateral plegable",
+      "since": "0.6.0"
+    },
+    {
+      "id": "camino-futuro",
+      "label": "Camino al futuro de una casilla",
+      "since": "0.7.0"
+    },
+    {
+      "id": "auditoria-mcp",
+      "label": "Auditoría de escrituras MCP",
+      "since": "0.7.0"
+    },
+    {
+      "id": "metamcp",
+      "label": "Conexión multiproveedor con MetaMCP",
+      "since": "0.7.0"
+    },
+    {
+      "id": "futuro",
+      "label": "Proyección del futuro y siguiente fase",
+      "since": "0.8.0"
+    },
+    {
+      "id": "analisis-casilla",
+      "label": "Análisis de una casilla con reglas y madurez",
+      "since": "0.9.0"
+    },
+    {
+      "id": "prompt-ia",
+      "label": "Pregunta para la IA copiada desde la casilla",
+      "since": "0.9.0"
+    },
+    {
+      "id": "acciones-focus",
+      "label": "Duplicar y eliminar desde la ventana de la casilla",
+      "since": "0.9.0"
+    },
+    {
+      "id": "subpasos",
+      "label": "Subpasos dentro de cada casilla",
+      "since": "0.10.0"
+    },
+    {
+      "id": "nuevo-tablero",
+      "label": "Crear tablero e importar JSON",
+      "since": "0.11.0"
+    },
+    {
+      "id": "buscar",
+      "label": "Buscar casillas por título, notas o responsable",
+      "since": "0.13.0"
+    },
+    {
+      "id": "tipo-interaccion",
+      "label": "Tipo de interacción predefinido en las conexiones",
+      "since": "0.14.0"
+    },
+    {
+      "id": "focus-ancla",
+      "label": "Cambiar de casilla dentro de la ventana y añadir casillas o conexiones",
+      "since": "0.15.0"
+    },
+    {
+      "id": "etiquetas",
+      "label": "Etiqueta de Git en cada versión publicada",
+      "since": "0.16.0"
+    },
+    {
+      "id": "borrar-tablero",
+      "label": "Borrar un tablero del navegador",
+      "since": "0.17.0"
+    },
+    {
+      "id": "verificar-github",
+      "label": "Verificar casillas de repositorio en GitHub",
+      "since": "0.18.0"
+    },
+    {
+      "id": "respaldo",
+      "label": "Respaldo de tableros con rotación",
+      "since": "0.18.0"
+    },
+    {
+      "id": "procesos",
+      "label": "Procesos del negocio aplicables a una casilla",
+      "since": "0.19.0"
+    },
+    {
+      "id": "respaldo-cifrado",
+      "label": "Receta de respaldo cifrado con restic",
+      "since": "0.20.0"
+    },
+    {
+      "id": "casilla-a-proceso",
+      "label": "Guardar una casilla como proceso reutilizable",
+      "since": "0.21.0"
+    },
+    {
+      "id": "proceso-vinculo",
+      "label": "Vínculo de la casilla con su proceso y fases del estándar",
+      "since": "0.22.0"
+    },
+    {
+      "id": "procesos-mundo",
+      "label": "Procesos de cualquier sector, no de un nicho",
+      "since": "0.23.0"
+    },
+    {
+      "id": "vista-hoy",
+      "label": "Vista Hoy: lo que puedes hacer ahora y lo que te frena",
+      "since": "0.24.0"
+    },
+    {
+      "id": "kanban",
+      "label": "Vista Kanban con las cuatro columnas del tablero",
+      "since": "0.24.0"
+    },
+    {
+      "id": "papelera",
+      "label": "Papelera con recuperación de casillas y conexiones",
+      "since": "0.24.0"
+    },
+    {
+      "id": "historial-casilla",
+      "label": "Historial por casilla con restauración",
+      "since": "0.24.0"
+    },
+    {
+      "id": "mcp-http",
+      "label": "Servidor MCP por HTTP con token obligatorio",
+      "since": "0.25.0"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "0.25.0",
+      "items": [
+        "Servidor MCP por **HTTP** (`http.mjs`) con token obligatorio: las mismas diez herramientas que por stdio, para clientes que no pueden lanzar un proceso local.",
+        "Núcleo compartido (`mcp-core.mjs`): stdio y HTTP usan las mismas reglas, la misma auditoría y el mismo modo solo lectura.",
+        "Tablero en **contenedor propio** (`Dockerfile`, `docker-compose.yml`, `nginx.conf`): se publica aparte del panel, con su propia URL y lectura de los tableros compartidos."
+      ]
+    },
+    {
+      "version": "0.24.0",
+      "items": [
+        "Nueva vista **Hoy**, que abre la herramienta por defecto: lo que está en curso, lo que puedes empezar y lo que está bloqueado, con el motivo.",
+        "**Captura rápida**: una línea y Enter crea la casilla. Atajos `n`, `/`, `1`–`6`, `Mayús+P` y `?`.",
+        "Vista **Kanban** con cuatro columnas fijas y botones para mover una casilla de columna sin abrirla.",
+        "**Papelera**: borrar guarda la casilla y sus conexiones, con recuperación o borrado definitivo.",
+        "**Historial por casilla**: cada edición guarda cómo estaba antes y se puede restaurar desde su ventana."
+      ]
+    },
+    {
+      "version": "0.23.0",
+      "items": [
+        "Las **comprobaciones de calidad** se guardan como marca propia del paso y, al marcar la casilla como hecha con alguna pendiente, la herramienta avisa sin bloquear.",
+        "40 procesos de sectores distintos (hostelería, salud, taller, logística, educación, obra, software…) validados en las pruebas: el formato no está hecho a la medida de un negocio.",
+        "`docs/comparacion.md`: comparación con las herramientas de GitHub más parecidas, con estrellas, licencia y un FODA de Trail."
+      ]
+    },
+    {
+      "version": "0.22.0",
+      "items": [
+        "Los procesos admiten **fases**, **qué entra**, **qué sale** y **qué requieren**, y distinguen los pasos de acción de las **comprobaciones de calidad**.",
+        "La casilla guarda el vínculo a su proceso (`proc`) y ofrece **Actualizar desde el proceso**: trae los pasos nuevos sin tocar los marcados y sin duplicar.",
+        "La casilla sigue siendo la ejecución y el proceso el estándar: marcar subpasos mueve la casilla, nunca el proceso."
+      ]
+    },
+    {
+      "version": "0.21.0",
+      "items": [
+        "El análisis detecta cuándo una casilla describe un procedimiento que se repite y ofrece **Guardar como proceso**.",
+        "El **prompt para la IA** incluye entonces la petición de proponer el proceso: pasos, frecuencia y responsable.",
+        "Los procesos creados desde una casilla se guardan en el navegador, se marcan como «Creado aquí» y se pueden descargar para llevarlos a `processes/`."
+      ]
+    },
+    {
+      "version": "0.20.0",
+      "items": [
+        "Receta documentada de **respaldo cifrado** (`docs/respaldo-cifrado.md`): restic cifra en el equipo y sube a Drive, S3 o SFTP con rclone como transporte, con recuperación y limpieza explicadas.",
+        "La guía explica cuándo usar cifrado y deja claro que la contraseña del repositorio no vive en Trail."
+      ]
+    },
+    {
+      "version": "0.19.0",
+      "items": [
+        "Pestaña **Procesos**: procedimientos del negocio con título, frecuencia, responsable y pasos numerados, guardados en `processes/`.",
+        "**Aplicar a una casilla** copia los pasos del proceso como subpasos, sin duplicar los que ya existan."
+      ]
+    },
+    {
+      "version": "0.18.0",
+      "items": [
+        "**Verificar en GitHub** desde el menú de una casilla de repositorio: existencia, último cambio, avisos abiertos y estado del CI, con aviso cuando el CI está en rojo.",
+        "`npm run verificar` revisa desde el servidor todas las casillas de repositorio, incluidos los repositorios privados, sin escribir nada.",
+        "**Respaldo de tableros**: `npm run respaldo` junta todos los mapas en un paquete con fecha, manifiesto y hash por tablero, con rotación de las últimas copias.",
+        "El respaldo admite subida a Google Drive cuando la identidad de servicio está instalada; si falta, lo dice y deja la copia en el servidor."
+      ]
+    },
+    {
+      "version": "0.17.0",
+      "items": [
+        "**Borrar tablero** en el panel lateral: pide confirmación, dice cuántas casillas y conexiones se van y avisa si el tablero también vive en el repositorio.",
+        "Al borrarlo se abre otro tablero; si solo existía en el navegador, no queda copia."
+      ]
+    },
+    {
+      "version": "0.16.0",
+      "items": [
+        "Cada publicación deja una **etiqueta de Git** (`v0.16.0`) sobre el commit del lote y la sube con él.",
+        "La versión actual quedó etiquetada como `v0.15.0`: ya se puede volver a cualquier versión con `git checkout v0.15.0`."
+      ]
+    },
+    {
+      "version": "0.15.0",
+      "items": [
+        "Tocar una casilla del subárbol (o una fila de Antes/Después) **re-ancla la ventana**: cambian el editor, el mapa, el camino al futuro y la dirección.",
+        "**← Volver** regresa a la casilla anterior; el historial de saltos se refleja en la URL.",
+        "**+ Casilla** y **+ Conexión** crean desde la propia ventana, sin volver a la pizarra."
+      ]
+    },
+    {
+      "version": "0.14.0",
+      "items": [
+        "**Tipo de interacción** al editar una conexión: un selector con las relaciones habituales (depende de, bloquea, siguiente ciclo, prerrequisito, deriva de, completa) rellena el texto de la flecha, que sigue siendo editable a mano.",
+        "Abrir una flecha ya etiquetada marca su tipo en el selector; con *(Personalizado / Sin etiqueta)* no se toca el texto.",
+        "El catálogo es solo texto: `trail/1` sigue guardando `{from, to, label}` y el análisis no interpreta la etiqueta, así que una relación nueva no cambia los cálculos."
+      ]
+    },
+    {
+      "version": "0.13.0",
+      "items": [
+        "**Buscar casillas**: lupa a la izquierda de las vistas, con filtro por título, notas y responsable, sin acentos ni mayúsculas.",
+        "Al elegir un resultado la pizarra va a la casilla, la marca con un destello y abre su editor; `Enter` abre el primero y `Esc` cierra."
+      ]
+    },
+    {
+      "version": "0.12.0",
+      "items": [
+        "Importar un tablero pide **confirmación siempre**, con el detalle de qué entra y qué se pierde, incluso si el tablero actual está vacío.",
+        "El aviso distingue reemplazar el tablero abierto, crear uno aparte o sustituir otro guardado con la misma clave, y el botón cambia a «Reemplazar tablero» cuando hay algo que perder."
+      ]
+    },
+    {
+      "version": "0.11.0",
+      "items": [
+        "**Nuevo tablero** desde el panel lateral: nombre y clave, con la clave generada desde el nombre y sin repetidos.",
+        "**Importar JSON**: valida el esquema trail/1 completo y avisa antes de reemplazar un tablero con la misma clave.",
+        "Los tableros creados o importados aparecen en la lista marcados como «· local»; viven en el navegador hasta que se exporten al repo."
+      ]
+    },
+    {
+      "version": "0.10.0",
+      "items": [
+        "**Subpasos** dentro de cada casilla: la ventana de la casilla guarda una lista de micropasos con su casilla de marcar, barra de avance y un botón que copia el porcentaje hecho al campo Avance. Se guardan en el propio nodo (`steps: [{text, done}]`), así que no añaden casillas ni flechas al grafo.",
+        "Botón **Ver subpasos** en la barra inferior, y en el menú de la casilla cuando la tiene: muestra u oculta los subpasos en la pizarra (dos pasos y el recuento) sin tocar el mapa. La preferencia se recuerda por tablero en este navegador.",
+        "El **Análisis de la casilla** avisa cuando los subpasos no cuadran con el estado (todos hechos pero no cerrada, cerrada con pendientes) y la **pregunta para la IA** los incluye como `[x]`/`[ ]`.",
+        "`steps` entra en la validación de `trail/1`, en `crear_actualizar_casilla` del servidor MCP, en la tabla del mapa y en las exportaciones Markdown y JSON."
+      ]
+    },
+    {
+      "version": "0.9.0",
+      "items": [
+        "**Analizar casilla** en la ventana de cada casilla: panel flotante con madurez 0-100, hallazgos (notas o responsable vacíos, repositorio sin enlace, estado y avance incoherentes, huérfanas, requisitos bloqueados, ciclos y títulos repetidos) y propuestas concretas. Todo se calcula en el navegador, sin red.",
+        "**Copiar pregunta para la IA**: un botón arma la pregunta con el contexto real de la casilla (estado, notas, enlaces, prerrequisitos, desbloqueos y siguiente paso del grafo) para pegarla en el chat. Trail no llama a ninguna IA por su cuenta ni guarda claves.",
+        "**Duplicar** y **Eliminar** desde la barra de la ventana de la casilla, con aviso de cuántas conexiones se van y salto a otra casilla si se borra la raíz. Ambas se deshacen con Deshacer en la pizarra.",
+        "La lógica de diagnóstico vive en `assist.js` para poder probarla en Node: `tests/assist.test.mjs` cubre hallazgos, madurez, prompt y que nada haga red."
+      ]
+    },
+    {
+      "version": "0.8.0",
+      "items": [
+        "**Proyectar futuro** desde el menú de la casilla: el mapa se atenúa y quedan a la vista lo que hay que terminar antes, lo que se desbloquea después y el camino crítico.",
+        "Barra de proyección con el resumen (pendientes antes, desbloqueos después, siguiente paso) y acceso al camino completo en la ventana de la casilla.",
+        "**Crear siguiente fase**: al marcar una casilla como hecha, la proyección ofrece la etapa siguiente, conectada con la etiqueta «siguiente ciclo»."
+      ]
+    },
+    {
+      "version": "0.7.0",
+      "items": [
+        "**Camino al futuro** en la ventana de cada casilla: requisitos en orden, siguiente paso, desbloqueos y camino crítico, calculados sobre el grafo sin IA.",
+        "Herramienta MCP `proyectar_camino`: el mismo recorrido en JSON para que una IA planifique sin inventar el orden.",
+        "Auditoría de escrituras MCP en `boards/.audit.log` y herramienta `historial_auditoria`; `TRAIL_MCP_READONLY=1` arranca en solo lectura.",
+        "Configuración y guía para conectar varias IA con MetaMCP detrás de Tailscale, con claves por cliente y endpoints separados."
+      ]
+    },
+    {
+      "version": "0.6.0",
+      "items": [
+        "El panel lateral se pliega con el botón de panel de la cabecera (o la tecla `]`) y deja todo el ancho al lienzo; el estado se recuerda en este navegador.",
+        "La guía explica el plegado y su atajo, y la prueba de la guía vigila que el botón siga existiendo y documentado."
+      ]
+    },
+    {
+      "version": "0.5.0",
+      "items": [
+        "La ventana de una casilla deja de ser de solo lectura: editor a la izquierda (título, notas, tipo, estado, avance, responsable y enlaces) y dependencias a la derecha.",
+        "Se puede saltar de una casilla a otra del subárbol tocándola, y corregir la rama entera sin volver a la pizarra.",
+        "Al guardar, la pestaña de la pizarra se redibuja sola: las dos ventanas comparten el mismo tablero."
+      ]
+    },
+    {
+      "version": "0.4.0",
+      "items": [
+        "Botón **Organizar**: reparte el mapa en columnas de dependencias, iguala el tamaño de las casillas y las separa siempre lo mismo, sin solapes.",
+        "Cuando el mapa no cabe legible, Organizar deja el zoom sobre el inicio del recorrido en vez de encogerlo hasta hacerlo ilegible.",
+        "Cada casilla lleva un botón de **expandir** en su cabecera que abre la ventana de dependientes sin pasar por el menú."
+      ]
+    },
+    {
+      "version": "0.3.0",
+      "items": [
+        "La guía lista sola las **funcionalidades** declaradas en `config.json`, con la versión en que entraron: una función nueva aparece sin editar la guía a mano.",
+        "`npm test` y `node tools/automejora.mjs --diagnostico` fallan o proponen casilla si una funcionalidad declarada no está explicada en `guide.md`.",
+        "La ventana de dependientes encaja el subárbol completo en su ancho y se reajusta al redimensionar."
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "items": [
+        "Pestaña **Guía** dentro de la herramienta, leída de `guide.md` y con las novedades de esta versión al final.",
+        "Conexiones ancladas al borde real de cada casilla: se mantienen al mover y al redimensionar.",
+        "Casillas redimensionables arrastrando el tirador de la esquina inferior derecha.",
+        "Menú de casilla con pulsación larga, tres puntos o clic derecho: estado, editar, conectar, duplicar, eliminar.",
+        "Ventana aparte con los dependientes de una casilla, que se cierra sin tocar la pizarra.",
+        "Editor de conexiones con origen y destino intercambiables."
+      ]
+    }
+  ]
+}

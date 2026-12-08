@@ -1,0 +1,44 @@
+{
+  "format": "trail/proceso/2",
+  "key": "instalacion-controladores",
+  "title": "Instalación de controladores (Windows)",
+  "description": "Servicio para equipos que arrancan pero tienen controladores faltantes o con conflicto.",
+  "owner": "Técnico",
+  "every": "por servicio",
+  "input": "Equipo que enciende, con síntoma anotado (sin audio, Wi-Fi inestable, pantalla borrosa) y Administrador de dispositivos disponible.",
+  "output": "Cero dispositivos desconocidos, audio y Wi-Fi probados, puerto USB probado y cliente informado de lo instalado.",
+  "requires": ["Catalogo de servicios y precios", "Disco portatil con paquetes de controladores"],
+  "phases": [
+    {
+      "name": "Admisión y diagnóstico",
+      "steps": [
+        { "text": "Recibir el equipo y anotar el síntoma exacto tal como lo describe el cliente", "check": false },
+        { "text": "Abrir el Administrador de dispositivos y localizar los controladores faltantes o con conflicto", "check": false }
+      ]
+    },
+    {
+      "name": "Preparación de recursos",
+      "steps": [
+        { "text": "Elegir la fuente de los controladores: paquete offline del disco portátil u oficiales, según la conectividad del equipo", "check": false }
+      ]
+    },
+    {
+      "name": "Ejecución en orden estricto",
+      "steps": [
+        { "text": "Chipset y controladores de placa base (primero: sin esto el resto no se reconoce)", "check": false },
+        { "text": "Red y Wi-Fi", "check": false },
+        { "text": "Vídeo y gráficos", "check": false },
+        { "text": "Audio y periféricos (USB)", "check": false }
+      ]
+    },
+    {
+      "name": "Control de calidad y cierre",
+      "steps": [
+        { "text": "Administrador de dispositivos sin dispositivos desconocidos ni triángulos amarillos", "check": true },
+        { "text": "Audio reproducido y Wi-Fi navegando", "check": true },
+        { "text": "Memoria USB reconocida", "check": true },
+        { "text": "Entregar al cliente y explicar qué se instaló", "check": false }
+      ]
+    }
+  ]
+}

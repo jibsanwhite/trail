@@ -1,0 +1,51 @@
+# MetaMCP delante de Trail — puerta de entrada para varias IA.
+#
+# Uso (en el host, desde el directorio del repo):
+#   cp mcp/example.env mcp/.env      # y edita las claves
+#   docker compose -f mcp/docker-compose.yml --env-file mcp/.env up -d
+#
+# El puerto se publica SOLO en 127.0.0.1: el acceso de fuera va por Tailscale
+# Serve (ver docs/metamcp.md). Nunca cambies esto por 0.0.0.0.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: trail-metamcp-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-metamcp_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?define POSTGRES_PASSWORD en mcp/.env}
+      POSTGRES_DB: ${POSTGRES_DB:-metamcp_db}
+    volumes:
+      - metamcp_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-metamcp_user} -d ${POSTGRES_DB:-metamcp_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  metamcp:
+    image: ghcr.io/metatool-ai/metamcp:latest
+    container_name: trail-metamcp
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-metamcp_user}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-metamcp_db}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      APP_URL: ${APP_URL:-http://127.0.0.1:12008}
+      NEXT_PUBLIC_APP_URL: ${APP_URL:-http://127.0.0.1:12008}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?define BETTER_AUTH_SECRET en mcp/.env}
+      TRANSFORM_LOCALHOST_TO_DOCKER_INTERNAL: "true"
+    ports:
+      - "127.0.0.1:12008:12008"
+    volumes:
+      # Trail se monta dentro para que MetaMCP pueda lanzar server.mjs por stdio.
+      # Va en lectura y escritura: el servidor guarda los mapas y la auditoría.
+      - ${TRAIL_HOST_DIR:-/opt/trail}:/trail
+
+volumes:
+  metamcp_pg:

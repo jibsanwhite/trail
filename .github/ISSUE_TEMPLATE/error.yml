@@ -1,0 +1,47 @@
+name: Error
+description: Algo no funciona como debería
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de abrir: revisa que `npm run validate` pase y que el tablero cumpla el esquema `trail/1` (ver `AI.md`).
+        **No pegues tableros personales ni datos de negocio**: reduce el caso a un mapa mínimo.
+  - type: textarea
+    id: que-pasa
+    attributes:
+      label: Qué ocurre
+      description: Comportamiento observado, en una o dos frases.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Qué esperabas
+    validations:
+      required: true
+  - type: textarea
+    id: reproducir
+    attributes:
+      label: Cómo reproducirlo
+      description: Pasos, comando o mapa mínimo en JSON.
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Dónde
+      options:
+        - Análisis (analyze.js)
+        - Web (index.html / board.js)
+        - Servidor MCP (server.mjs)
+        - Formato trail/1 / validación
+        - Otro
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de Node
+      placeholder: '20.11.0'

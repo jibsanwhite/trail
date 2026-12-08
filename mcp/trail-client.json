@@ -1,0 +1,19 @@
+{
+  "_nota": "Ejemplo para clientes MCP que aceptan servidores HTTP. Sustituye el host de Tailscale, el puerto y la clave sk_mt_… de tu endpoint. El puerto 8443 es el de Tailscale Serve (no el 12008, que solo escucha en el loopback del host). En Claude Code este bloque va dentro de ~/.claude.json o del .mcp.json del proyecto; en otros clientes, en su archivo equivalente.",
+  "mcpServers": {
+    "trail": {
+      "type": "http",
+      "url": "https://TU-VPS.tailXXXX.ts.net:8443/metamcp/trail/mcp",
+      "headers": {
+        "Authorization": "Bearer sk_mt_TU_CLAVE_DE_ESCRITURA"
+      }
+    },
+    "trail-lectura": {
+      "type": "http",
+      "url": "https://TU-VPS.tailXXXX.ts.net:8443/metamcp/trail-lectura/mcp",
+      "headers": {
+        "Authorization": "Bearer sk_mt_TU_CLAVE_DE_LECTURA"
+      }
+    }
+  }
+}

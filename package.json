@@ -1,0 +1,38 @@
+{
+  "name": "trail",
+  "version": "0.25.0",
+  "description": "Tablero de proyectos en formato trail/1: mapas JSON con nodos, estados y dependencias, análisis determinista y servidor MCP. Sin cuentas, sin permisos, sin servidor propio: archivos estáticos y Git como fuente de verdad.",
+  "license": "MIT",
+  "main": "analyze.js",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check analyze.js && node --check assist.js && node --check board.js && node --check focus.js && node --check mcp-core.mjs && node --check server.mjs && node --check http.mjs && node --check tools/generar_md.mjs && node --check tools/automejora.mjs && node --check tools/respaldo.mjs && node --check tools/verificar-github.mjs && node --check tests/validar-boards.mjs && node --check tests/http.test.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node tests/validar-boards.mjs",
+    "md": "node tools/generar_md.mjs",
+    "doctor": "node tools/automejora.mjs --diagnostico",
+    "release": "node tools/automejora.mjs",
+    "verificar": "node tools/verificar-github.mjs",
+    "respaldo": "node tools/respaldo.mjs",
+    "start:http": "node http.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "proyectos",
+    "tablero",
+    "dependencias",
+    "grafo",
+    "mcp",
+    "trail"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jibsanwhite/trail.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jibsanwhite/trail/issues"
+  },
+  "homepage": "https://github.com/jibsanwhite/trail#readme"
+}

@@ -1,0 +1,38 @@
+{
+  "format": "trail/proceso/2",
+  "key": "respaldo-tableros",
+  "title": "Respaldo de los tableros",
+  "description": "Copia de seguridad de los mapas, para no depender de un solo equipo.",
+  "owner": "Admin",
+  "every": "semanal",
+  "input": "Tableros actualizados en el equipo.",
+  "output": "Paquete con fecha, hash verificado y copia fuera del equipo.",
+  "requires": [],
+  "phases": [
+    {
+      "name": "Pasos",
+      "steps": [
+        {
+          "text": "Ejecutar el respaldo: npm run respaldo",
+          "check": false
+        },
+        {
+          "text": "Comprobar que el paquete aparece en respaldos/ con fecha de hoy",
+          "check": false
+        },
+        {
+          "text": "Revisar que el manifiesto trae todos los tableros y su hash",
+          "check": false
+        },
+        {
+          "text": "Copiar el paquete fuera del equipo (rclone, Syncthing o Git privado)",
+          "check": false
+        },
+        {
+          "text": "Anotar la fecha del último respaldo verificado",
+          "check": false
+        }
+      ]
+    }
+  ]
+}

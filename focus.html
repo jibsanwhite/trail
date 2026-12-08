@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7"><title>Casilla · Trail</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="focus.css">
+</head>
+<body class="focusBody">
+<header class="focusTop">
+  <div class="focusHead">
+    <div class="focusKicker" id="focusKicker">Casilla</div>
+    <h1 id="focusTitle">Cargando…</h1>
+    <p id="focusSub" class="focusSub"></p>
+  </div>
+  <div class="focusActions">
+    <span class="saveState" id="focusState"><span class="statusdot"></span><span id="focusStateLabel">Sin cambios</span></span>
+    <button class="btn" id="analyzeNode" type="button">Analizar casilla</button>
+    <button class="btn" id="duplicateNode" type="button">Duplicar</button>
+    <button class="btn" id="deleteNode" type="button">Eliminar</button>
+    <button class="btn" id="focusBack" type="button" hidden>← Volver</button>
+    <button class="btn" id="openBoard" type="button">Abrir en la pizarra</button>
+    <button class="btn primary" id="closeWin" type="button">Cerrar ventana</button>
+  </div>
+</header>
+
+<main class="focusBody2">
+  <section class="focusAssist" id="focusAssist" hidden aria-live="polite">
+    <div class="focusAssistHead">
+      <h2 id="assistTitle">Análisis de la casilla</h2>
+      <button class="assistClose" id="assistClose" type="button" aria-label="Cerrar análisis">×</button>
+    </div>
+    <div class="focusAssistBody" id="assistBody"></div>
+    <div class="focusAssistFoot">
+      <button class="btn" id="saveAsProcess" type="button" hidden>Guardar como proceso</button>
+      <button class="btn" id="copyPrompt" type="button">Copiar pregunta para la IA</button>
+      <span class="focusAssistNote" id="assistNote"></span>
+    </div>
+  </section>
+
+  <form class="focusEditor" id="editorForm" novalidate>
+    <p class="focusEditing" id="editingWhat" hidden></p>
+
+    <label class="focusField">
+      <span>Título</span>
+      <input id="fTitle" type="text" maxlength="120" autocomplete="off" required>
+    </label>
+
+    <div class="focusRow">
+      <label class="focusField">
+        <span>Tipo</span>
+        <select id="fType">
+          <option value="idea">Idea</option>
+          <option value="task">Tarea</option>
+          <option value="repo">Repositorio</option>
+        </select>
+      </label>
+      <label class="focusField">
+        <span>Estado</span>
+        <select id="fStatus">
+          <option value="idea">Idea</option>
+          <option value="en-curso">En curso</option>
+          <option value="bloqueado">Bloqueado</option>
+          <option value="hecho">Hecho</option>
+        </select>
+      </label>
+    </div>
+
+    <label class="focusField">
+      <span>Notas</span>
+      <textarea id="fNotes" rows="6" placeholder="Qué es, qué falta, qué decidiste…"></textarea>
+    </label>
+
+    <div class="focusRow">
+      <label class="focusField">
+        <span>Avance (%)</span>
+        <input id="fProgress" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="—">
+      </label>
+      <label class="focusField">
+        <span>Responsable</span>
+        <input id="fOwner" type="text" maxlength="80" autocomplete="off" placeholder="Opcional">
+      </label>
+    </div>
+
+    <section class="focusHist" id="histLink" hidden aria-label="Historial de la casilla">
+      <div class="focusProcHead"><span>Historial</span><strong id="histName"></strong></div>
+      <div class="focusHistBody" id="histList"></div>
+    </section>
+
+    <section class="focusProc" id="procLink" hidden aria-label="Proceso de la casilla">
+      <div class="focusProcHead"><span>Proceso</span><strong id="procLinkName"></strong></div>
+      <div class="focusProcBody">
+        <p class="focusProcNote" id="procLinkNote"></p>
+        <button class="btn" id="procSync" type="button">Actualizar desde el proceso</button>
+      </div>
+    </section>
+
+    <section class="focusSteps" aria-label="Subpasos de la casilla">
+      <div class="focusStepsHead">
+        <span>Subpasos</span>
+        <span class="focusStepsCount" id="fStepsCount">sin subpasos</span>
+      </div>
+      <div class="focusStepsBar"><span id="fStepsFill"></span></div>
+      <div class="focusStepsList" id="fStepsList"></div>
+      <div class="focusStepAdd">
+        <input id="fStepInput" type="text" maxlength="300" autocomplete="off" placeholder="Nuevo subpaso y Enter">
+        <button class="btn" id="fStepAdd" type="button">Añadir</button>
+      </div>
+      <div class="focusStepsFoot">
+        <button class="focusStepUse" id="fStepUseProgress" type="button">Usar los subpasos como avance</button>
+      </div>
+      <p class="focusStepsHint">Los subpasos se guardan dentro de la casilla. En la pizarra solo se ven si activas «Ver subpasos».</p>
+    </section>
+
+    <label class="focusField">
+      <span>Enlaces (uno por línea)</span>
+      <textarea id="fLinks" rows="3" spellcheck="false" placeholder="https://github.com/…"></textarea>
+    </label>
+
+    <p class="focusError" id="focusError" hidden></p>
+
+    <div class="focusSaveRow">
+      <button class="btn primary" id="saveNode" type="submit">Guardar cambios</button>
+      <button class="btn" id="revertNode" type="button">Descartar</button>
+    </div>
+    <p class="focusHint">Se guarda en este navegador. La pizarra abierta se actualiza sola.</p>
+  </form>
+
+  <section class="focusMap" aria-label="Dependencias de la casilla">
+    <div class="focusMapBar"><h2 class="focusMapTitle" id="mapTitle">Qué depende de esta casilla</h2><div class="focusMapActions"><button class="btn" id="newNodeBtn" type="button" title="Crear una casilla conectada a esta">+ Casilla</button><button class="btn" id="newEdgeBtn" type="button" title="Conectar esta casilla con otra que ya existe">+ Conexión</button></div></div>
+    <div class="focusStage" id="stage">
+      <div class="focusWorld" id="focusWorld">
+        <svg class="focusWires" id="wires" aria-hidden="true"><defs><marker id="focusTip" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4 L0,8 Z" fill="#82769a"/></marker></defs><g id="wireGroup"></g></svg>
+        <div id="focusCards"></div>
+      </div>
+      <p class="focusEmpty" id="focusEmpty" hidden></p>
+    </div>
+    <div class="focusFuture" id="focusFuture" aria-label="Camino al futuro de la casilla">
+      <div class="focusFutureHead">
+        <h2>Camino al futuro</h2>
+        <span class="focusFutureMeta" id="futureMeta"></span>
+      </div>
+      <div class="focusFutureBody" id="futureBody">
+        <p class="focusFutureEmpty">Calculando el recorrido…</p>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog id="linkDialog" class="basicDialog"><form id="linkForm"><div class="dialogTitle"><h2 id="linkTitle">Añadir</h2><button type="button" class="iconbtn" data-close="linkDialog" aria-label="Cerrar" id="linkCloseBtn">✕</button></div><div class="fields"><label class="label" id="linkNameField">Título<input id="linkName" maxlength="160" placeholder="Ej. Publicar la v1" autocomplete="off"></label><label class="label" id="linkTypeField">Tipo<select id="linkType"><option value="idea">Idea</option><option value="task" selected>Tarea</option><option value="repo">Repositorio</option></select></label><label class="label" id="linkPickField">Casilla existente<select id="linkPick"></select></label><label class="label">Dirección<select id="linkDir"><option value="depende">La nueva depende de esta</option><option value="requisito">Esta depende de la nueva</option></select></label><p class="dialogHint" id="linkError" hidden></p></div><div class="panelFooter"><button class="btn" id="linkCancel" type="button">Cancelar</button><button class="btn violet" id="linkOk" type="button">Añadir</button></div></form></dialog>
+<dialog id="procDialog" class="basicDialog"><form id="procForm"><div class="dialogTitle"><h2>Guardar como proceso</h2><button type="button" class="iconbtn" aria-label="Cerrar" data-close="procDialog" id="procCloseBtn">✕</button></div><div class="fields"><p class="importSummary" id="procHint">El proceso queda reutilizable: sus pasos se aplican a cualquier casilla.</p><label class="label">Nombre<input id="procTitle" maxlength="120" required></label><label class="label">Se repite<select id="procEvery"><option value="diario">Cada día</option><option value="semanal" selected>Cada semana</option><option value="mensual">Cada mes</option><option value="cuando haga falta">Cuando haga falta</option></select></label><label class="label">Responsable<input id="procOwner" maxlength="80" placeholder="Opcional"></label><label class="label">Pasos, uno por línea<textarea id="procSteps" rows="7" placeholder="Un paso por línea"></textarea></label><p class="dialogHint" id="procError" hidden></p></div><div class="panelFooter"><button class="btn" id="procCancel" type="button">Cancelar</button><button class="btn violet" id="procOk" type="button">Guardar proceso</button></div></form></dialog>
+<script src="analyze.js"></script>
+<script src="assist.js"></script>
+<script src="focus.js"></script>
+</body>
+</html>

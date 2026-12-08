@@ -1,0 +1,57 @@
+{
+  "format": "trail/1",
+  "key": "ejemplo",
+  "title": "Proyecto de ejemplo",
+  "nodes": [
+    {
+      "id": "p01",
+      "type": "idea",
+      "status": "idea",
+      "progress": 0,
+      "title": "Idea inicial",
+      "notes": "Escribe aquí la descripción o notas del nodo.",
+      "owner": "",
+      "links": [],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "p02",
+      "type": "task",
+      "status": "en-curso",
+      "progress": 50,
+      "title": "Desarrollo principal",
+      "notes": "Tareas en ejecución.",
+      "owner": "",
+      "links": [],
+      "x": 280,
+      "y": 0
+    },
+    {
+      "id": "p03",
+      "type": "repo",
+      "status": "hecho",
+      "progress": 100,
+      "title": "Repositorio listo",
+      "notes": "Versión 1.0 publicada.",
+      "owner": "",
+      "links": ["https://github.com"],
+      "x": 560,
+      "y": 0
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "from": "p02",
+      "to": "p01",
+      "label": "deriva de"
+    },
+    {
+      "id": "e02",
+      "from": "p03",
+      "to": "p02",
+      "label": "completa"
+    }
+  ]
+}

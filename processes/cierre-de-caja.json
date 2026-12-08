@@ -1,0 +1,40 @@
+{
+  "format": "trail/proceso/2",
+  "key": "cierre-de-caja",
+  "title": "Cierre de caja del día",
+  "description": "Procedimiento de cierre diario para no perder ventas ni descuadrar el fondo.",
+  "owner": "Cajero",
+  "every": "diario",
+  "input": "Caja abierta, ventas del día registradas y efectivo contado.",
+  "output": "Cierre publicado, diferencia explicada y comprobante guardado.",
+  "requires": [
+    "Sistema de gestión con la caja abierta"
+  ],
+  "phases": [
+    {
+      "name": "Pasos",
+      "steps": [
+        {
+          "text": "Contar el efectivo físico y compararlo con el sistema",
+          "check": false
+        },
+        {
+          "text": "Registrar las ventas pendientes del día",
+          "check": false
+        },
+        {
+          "text": "Anotar los gastos y las compras no facturadas",
+          "check": false
+        },
+        {
+          "text": "Publicar el cierre y avisar al grupo",
+          "check": false
+        },
+        {
+          "text": "Guardar el comprobante del día",
+          "check": false
+        }
+      ]
+    }
+  ]
+}

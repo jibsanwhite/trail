@@ -1,0 +1,28 @@
+{
+  "processes": [
+    {
+      "key": "cierre-de-caja",
+      "title": "Cierre de caja del día",
+      "steps": 5,
+      "every": "diario",
+      "owner": "Cajero",
+      "phases": 1
+    },
+    {
+      "key": "instalacion-controladores",
+      "title": "Instalación de controladores (Windows)",
+      "steps": 11,
+      "every": "por servicio",
+      "owner": "Técnico",
+      "phases": 4
+    },
+    {
+      "key": "respaldo-tableros",
+      "title": "Respaldo de los tableros",
+      "steps": 5,
+      "every": "semanal",
+      "owner": "Admin",
+      "phases": 1
+    }
+  ]
+}
