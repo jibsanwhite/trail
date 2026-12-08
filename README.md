@@ -16,6 +16,9 @@ diez años. Local-first, offline-first, HTML y JavaScript sin marco.
 - **Servidor MCP** incluido: cualquier IA puede leer y escribir el tablero, con auditoría.
 - **Papelera e historial por casilla**, para deshacer sin depender de Git.
 
+Sitio de demostración: **https://trail-liart-three.vercel.app** (abre el tablero
+de ejemplo, sin instalar nada).
+
 ## En 30 segundos
 
 ```bash
