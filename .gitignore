@@ -27,3 +27,6 @@ proyectos.md
 docs/prompt-muse.md
 
 deploy-panel.sh
+
+# Rutas del servidor, no del producto: no se versionan ni se publican.
+/apps/

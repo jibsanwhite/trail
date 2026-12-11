@@ -42,15 +42,32 @@
     if (!isObj(model)) return { ok: false, problems: ['el mapa no es un objeto JSON'] };
     if (model.format !== VERSION) problems.push('format debe ser "trail/1" (viene: ' + JSON.stringify(model.format) + ')');
     if (!isStr(model.key) || !/^[a-z0-9-]{2,64}$/.test(model.key)) problems.push('key debe ser a-z0-9- entre 2 y 64 caracteres');
+    if (model.mode !== undefined && ['board', 'course'].indexOf(model.mode) < 0) problems.push('mode debe ser "board" o "course"');
     if (!isStr(model.title) || !model.title.trim() || model.title.length > 120) problems.push('title debe ser texto no vacío de hasta 120 caracteres');
     if (!Array.isArray(model.nodes)) problems.push('nodes debe ser una lista');
     if (!Array.isArray(model.edges)) problems.push('edges debe ser una lista');
     // Papelera: casillas borradas con su fecha. Opcional, para no romper tableros antiguos.
+    if (model.variants !== undefined) {
+      if (!Array.isArray(model.variants)) problems.push('variants debe ser una lista');
+      else model.variants.forEach(function (v, i) {
+        var n = isObj(v) && isObj(v.node) ? v.node : v;
+        if (!isObj(n) || !isStr(n.id) || !n.id) problems.push('variants[' + i + ']: falta la casilla aparcada');
+        else if (isObj(v) && v.edges !== undefined && !Array.isArray(v.edges)) problems.push('variants[' + i + ']: edges debe ser una lista');
+      });
+    }
     if (model.trash !== undefined) {
       if (!Array.isArray(model.trash)) problems.push('trash debe ser una lista');
       else model.trash.forEach(function (t, i) {
-        if (!isObj(t) || !isObj(t.node) || !isStr(t.node.id) || !t.node.id) problems.push('papelera[' + i + ']: falta la casilla borrada');
-        else if (t.edges !== undefined && !Array.isArray(t.edges)) problems.push('papelera[' + i + ']: edges debe ser una lista');
+        // La papelera guarda casillas o conexiones borradas, nunca las pierde.
+        if (!isObj(t)) { problems.push('papelera[' + i + ']: entrada inválida'); return; }
+        if (isObj(t.node)) {
+          if (!isStr(t.node.id) || !t.node.id) problems.push('papelera[' + i + ']: falta la casilla borrada');
+          else if (t.edges !== undefined && !Array.isArray(t.edges)) problems.push('papelera[' + i + ']: edges debe ser una lista');
+        } else if (isObj(t.edge)) {
+          if (!isStr(t.edge.from) || !isStr(t.edge.to)) problems.push('papelera[' + i + ']: la conexión borrada necesita from y to');
+        } else {
+          problems.push('papelera[' + i + ']: falta la casilla o la conexión borrada');
+        }
       });
     }
     var nodes = Array.isArray(model.nodes) ? model.nodes : [];
@@ -73,11 +90,21 @@
       if (!isNum(n.x) || !isNum(n.y)) problems.push('nodo ' + (n.id || i) + ': x/y deben ser números');
       if (!(n.progress === null || n.progress === undefined || (isNum(n.progress) && n.progress >= 0 && n.progress <= 100))) problems.push('nodo ' + (n.id || i) + ': progress debe ser null o 0-100');
       // Subpasos: lista opcional de { text, done }. Sin ellos la casilla es como antes.
+      // subboard: esta casilla es la puerta a otro tablero (árbol de tableros).
+      if (n.subboard !== undefined) {
+        if (!isStr(n.subboard) || !/^[a-z0-9-]{2,64}$/.test(n.subboard)) problems.push('nodo ' + (n.id || i) + ': subboard debe ser a-z0-9- entre 2 y 64 caracteres');
+        else if (n.subboard === model.key) problems.push('nodo ' + (n.id || i) + ': subboard no puede apuntar al mismo tablero');
+      }
       // proc: vínculo opcional a un proceso de processes/. No cambia el nodo:
       // solo dice de qué estándar sale su ejecución.
       if (n.proc !== undefined) {
         if (!isObj(n.proc)) problems.push('nodo ' + (n.id || i) + ': proc debe ser un objeto');
         else if (!isStr(n.proc.key) || !/^[a-z0-9-]{2,64}$/.test(n.proc.key)) problems.push('nodo ' + (n.id || i) + ': proc.key debe ser a-z0-9- entre 2 y 64 caracteres');
+      }
+      if (n.kind !== undefined && ['modulo', 'leccion'].indexOf(n.kind) < 0) problems.push('nodo ' + (n.id || i) + ': kind debe ser "modulo" o "leccion"');
+      if (n.verify !== undefined && !isStr(n.verify)) problems.push('nodo ' + (n.id || i) + ': verify debe ser texto');
+      if (n.created !== undefined) {
+        if (!isStr(n.created) || !/^\d{4}-\d{2}-\d{2}$/.test(n.created)) problems.push('nodo ' + (n.id || i) + ': created debe tener formato YYYY-MM-DD');
       }
       if (n.steps !== undefined) {
         if (!Array.isArray(n.steps)) problems.push('nodo ' + (n.id || i) + ': steps debe ser una lista');
@@ -209,7 +236,25 @@
       ready: ready,
       nextStep: nextStep,
       orphans: orphans,
-      cycles: cycles.map(function (c) { return c.nodes; })
+      cycles: cycles.map(function (c) { return c.nodes; }),
+      // Incubadora: sólo lo que ya arrastra trabajo propio. Las notas largas no
+      // bastan (casi todas lo son); pesan las dependencias y los subpasos.
+      incubadora: nodes.filter(function (n) {
+        return n.status !== 'hecho' && !n.subboard && !n.proc;
+      }).map(function (n) {
+        var pasos = Array.isArray(n.steps) ? n.steps.length : 0;
+        var deps = (dependents[n.id] || []).length;
+        var motivos = [];
+        if (deps >= 3) motivos.push(deps + ' casillas dependen de ella');
+        if (pasos >= 5) motivos.push(pasos + ' subpasos propios');
+        var candidata = deps >= 3 || (pasos >= 5 && deps >= 1);
+        // Si tiene cuerpo pero nada cuelga de ella, lo que pide es un proceso.
+        var destino = deps >= 3 ? 'tablero' : (candidata ? 'tablero' : (pasos >= 5 ? 'proceso' : ''));
+        return { id: n.id, title: n.title, motivos: motivos, candidata: candidata, destino: destino };
+      }).filter(function (x) { return x.candidata || x.destino === 'proceso'; })
+        .sort(function (a, b) { return b.motivos.length - a.motivos.length || a.title.localeCompare(b.title); })
+        .slice(0, 8),
+      trash: (isObj(model) && Array.isArray(model.trash) ? model.trash.length : 0)
     };
   }
 

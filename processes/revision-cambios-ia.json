@@ -1,0 +1,45 @@
+{
+  "format": "trail/proceso/2",
+  "key": "revision-cambios-ia",
+  "title": "Revisión de cambios hechos por IA",
+  "description": "Repaso periódico de lo que cada modelo escribió en los tableros a través del servidor MCP, para detectar cambios no pedidos y puertas sin autor.",
+  "owner": "Admin",
+  "every": "semanal",
+  "input": "Registro de auditoría de la semana.",
+  "output": "Casillas revertidas o anotadas, puertas cerradas y copia de respaldo del registro.",
+  "requires": [
+    "Registro de cambios por IA en el núcleo",
+    "Pantalla de actividad de cambios por IA"
+  ],
+  "phases": [
+    {
+      "name": "Pasos",
+      "steps": [
+        {
+          "text": "Abrir la actividad de la semana y contar cuántas escrituras hizo cada IA y sobre qué tableros.",
+          "check": false
+        },
+        {
+          "text": "Revisar las casillas que cambiaron sin que las hubieras pedido y revertir lo que no corresponda.",
+          "check": false
+        },
+        {
+          "text": "Comprobar que ninguna escritura quedó sin autor identificado; si aparece una, cerrar esa puerta del MCP.",
+          "check": false
+        },
+        {
+          "text": "Anotar en una casilla nueva del tablero cualquier cambio que haya que deshacer o repetir.",
+          "check": false
+        },
+        {
+          "text": "Exportar una copia del registro y después purgarlo según la retención acordada.",
+          "check": false
+        },
+        {
+          "text": "Cerrar la revisión apuntando en las notas la fecha y lo que se encontró.",
+          "check": false
+        }
+      ]
+    }
+  ]
+}

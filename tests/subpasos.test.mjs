@@ -29,7 +29,7 @@ const node = (id, extra = {}) => ({
   type: 'task',
   status: 'idea',
   notes: 'Terminado cuando la prueba pasa.',
-  owner: 'D.J.',
+  owner: 'Ana',
   progress: null,
   links: [],
   x: 0,

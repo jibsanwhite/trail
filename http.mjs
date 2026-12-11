@@ -25,6 +25,13 @@ const HOST = process.env.TRAIL_MCP_HOST || '127.0.0.1';
 const PORT = Number(process.env.TRAIL_MCP_PORT || 8792);
 const MAX_BODY = Number(process.env.TRAIL_MCP_MAX_BODY || 1048576);
 
+// Lista explícita de Host permitidos. Vacía = loopback y *.ts.net (Tailscale Serve).
+const ALLOWED_HOSTS = String(process.env.TRAIL_MCP_ALLOWED_HOSTS || '')
+  .split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+// Orígenes de navegador permitidos. Vacía = ninguno: un post cross-site se rechaza.
+const ALLOWED_ORIGINS = String(process.env.TRAIL_MCP_ALLOWED_ORIGINS || '')
+  .split(',').map((s) => s.trim().toLowerCase().replace(/\/$/, '')).filter(Boolean);
+
 if (!TOKEN || TOKEN.length < 16) {
   process.stderr.write('http.mjs: falta TRAIL_MCP_TOKEN (mínimo 16 caracteres); no se abre el puerto\n');
   process.exit(1);
@@ -38,6 +45,33 @@ function authorized(req) {
   const given = Buffer.from(header, 'utf-8');
   if (given.length !== EXPECTED.length) return false;
   return timingSafeEqual(given, EXPECTED);
+}
+
+// Un Host que no es el nuestro es lo que necesita el DNS rebinding: la página
+// cree hablar con su dominio y el navegador manda ese nombre al 127.0.0.1.
+function hostAllowed(req) {
+  const bruto = String(req.headers.host || '').toLowerCase();
+  const nombre = bruto.replace(/:\d+$/, '');
+  if (!nombre) return false;
+  if (ALLOWED_HOSTS.length) {
+    return ALLOWED_HOSTS.includes(bruto) || ALLOWED_HOSTS.includes(nombre);
+  }
+  return nombre === '127.0.0.1' || nombre === 'localhost' || nombre === '[::1]' ||
+    nombre === '::1' || nombre.endsWith('.ts.net');
+}
+
+// Sin Origin vienen clientes de escritorio y CLI (los aceptamos). Con Origin
+// viene un navegador, y solo pasa si su origen está declarado.
+function originAllowed(req) {
+  const origen = req.headers.origin;
+  if (origen === undefined) return true;  // CLI y clientes de escritorio no mandan Origin
+  if (typeof origen !== 'string' || origen === '' || origen === 'null') return false;
+  return ALLOWED_ORIGINS.includes(origen.toLowerCase().replace(/\/$/, ''));
+}
+
+function jsonContentType(req) {
+  const tipo = String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
+  return tipo === 'application/json' || /\+json$/.test(tipo);
 }
 
 function send(res, status, body, extraHeaders) {
@@ -72,6 +106,13 @@ function readBody(req) {
 const server = createServer(async (req, res) => {
   const url = (req.url || '/').split('?')[0];
 
+  if (!hostAllowed(req)) {
+    return send(res, 421, { error: 'host no permitido' });
+  }
+  if (!originAllowed(req)) {
+    return send(res, 403, { error: 'origen no permitido' });
+  }
+
   if (url === '/healthz' && (req.method === 'GET' || req.method === 'HEAD')) {
     return send(res, 200, { ok: true, server: serverName, version: serverVersion, readonly: isReadOnly });
   }
@@ -80,6 +121,9 @@ const server = createServer(async (req, res) => {
   }
   if (req.method !== 'POST') {
     return send(res, 405, { error: 'usa POST /mcp' }, { allow: 'POST' });
+  }
+  if (!jsonContentType(req)) {
+    return send(res, 415, { error: 'content-type debe ser application/json' });
   }
   if (!authorized(req)) {
     return send(res, 401, { error: 'token inválido o ausente' }, { 'www-authenticate': 'Bearer' });

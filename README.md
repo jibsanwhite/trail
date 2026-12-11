@@ -197,6 +197,24 @@ TRAIL_MCP_TOKEN="un-token-largo-y-único" TRAIL_MCP_PORT=8792 node http.mjs
 Sin token de al menos 16 caracteres no abre el puerto. `TRAIL_MCP_READONLY=1`
 funciona en los dos transportes.
 
+### Perfiles: pagar menos contexto
+
+Cada definición de herramienta viaja al modelo en **cada turno**, así que una
+lista larga encarece toda la conversación. Con las diez, el listado ocupa unos
+1 000 tokens; recortado a consulta, unos 450.
+
+| Variable | Efecto |
+|---|---|
+| `TRAIL_MCP_PROFILE=readonly` | Publica solo lectura: `listar_mapas`, `leer_mapa`, `analizar_mapa`, `proyectar_camino`, `historial_auditoria`, `exportar_mapa`. Las demás se rechazan al llamarlas. |
+| `TRAIL_MCP_TOOLS=leer_mapa,analizar_mapa` | Lista exacta, separada por comas. |
+| `TRAIL_MCP_READONLY=1` | Bloquea escrituras en tiempo de llamada, pero sigue publicando todas. Úsalo con `PROFILE=readonly`, no en su lugar. |
+
+```json
+{ "mcpServers": { "trail-lectura": {
+  "command": "node", "args": ["/ruta/al/repo/server.mjs"],
+  "env": { "TRAIL_MCP_PROFILE": "readonly" } } } }
+```
+
 | Herramienta | Qué hace |
 |---|---|
 | `listar_mapas` | Lista los tableros en `boards/`. |

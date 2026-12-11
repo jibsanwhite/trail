@@ -1,3 +1,4 @@
+try{if(localStorage.getItem('trail-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}
 'use strict';
 // focus.js — ventana de una casilla: editor cómodo a la izquierda y, a la
 // derecha, el subárbol de dependencias que cuelga de ella.
@@ -27,7 +28,28 @@ function plural(n,one,many){return n+' '+(n===1?one:many)}
 function node(id){return model?model.nodes.find(n=>n.id===id)||null:null}
 function safeURL(value){let s=String(value).trim();if(!s)return '';if(!/^[a-z][\w+.-]*:/i.test(s))s='https://'+s;try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)&&u.hostname&&!u.username&&!u.password?u.href:null}catch{return null}}
 
+// Dentro del panel hay API: el tablero compartido manda sobre la copia local.
+const API_URL='api/boards/'+encodeURIComponent(BOARD_KEY);
+let serverEtag=null, serverOn=false;
+async function apiGet(){
+  const r=await fetch(API_URL,{cache:'no-store',headers:{Accept:'application/json'}});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return {model:await r.json(),etag:r.headers.get('ETag')};
+}
+async function apiPut(){
+  if(!serverOn)return 'off';
+  try{
+    const r=await fetch(API_URL,{method:'PUT',headers:{'content-type':'application/json',...(serverEtag?{'if-match':serverEtag}:{})},body:JSON.stringify({model})});
+    if(r.status===409)return 'conflict';
+    if(!r.ok){serverOn=false;return 'error'}
+    const d=await r.json();serverEtag=d.etag;return true;
+  }catch{serverOn=false;return 'error'}
+}
 async function loadModel(){
+  try{
+    const r=await apiGet();
+    if(r&&valid(r.model)){serverOn=true;serverEtag=r.etag;try{localStorage.setItem(LS_KEY,JSON.stringify(r.model))}catch{};return r.model}
+  }catch{}
   let local=null;
   try{local=JSON.parse(localStorage.getItem(LS_KEY))}catch{}
   if(valid(local))return local;
@@ -171,7 +193,13 @@ function save(){
   Object.assign(n,data);
   saveLocal();
   dirty=false;
-  setState('Guardado en este navegador','clean');
+  if(serverOn){
+    apiPut().then(r=>{
+      if(r===true)setState('Guardado en el servidor','clean');
+      else if(r==='conflict'){setState('Cambios en el servidor','dirty');$('focusError').hidden=false;$('focusError').textContent='Otra persona guardó este tablero después de tu último cambio. Recarga para ver su versión.'}
+      else setState('Guardado en este navegador','clean');
+    });
+  }else setState('Guardado en este navegador','clean');
   avisarComprobaciones();
   $('focusError').hidden=true;
   renderAll();
@@ -516,16 +544,63 @@ function resumenEstado(e){
   if(Array.isArray(e.steps))p.push(e.steps.filter(x=>x&&x.done).length+'/'+e.steps.length+' pasos');
   return p.join(' · ')||'sin cambios de estado';
 }
+
+// Cambios que hizo una IA a través del servidor MCP (registro .audit.log).
+// Si la API del panel no está disponible, no se muestra nada: nunca se inventa.
+async function renderHistServidor(n){
+  const box=$('histList');if(!box||!n)return;
+  let entradas=[];
+  try{
+    const r=await fetch('api/audit?key='+encodeURIComponent(BOARD_KEY)+'&limite=300',{cache:'no-store'});
+    if(!r.ok)return;
+    const d=await r.json();
+    entradas=(d.entries||[]).filter(e=>e.node===n.id||(e.before&&e.before.id===n.id)||(e.after&&e.after.id===n.id));
+  }catch{return}
+  if(!entradas.length)return;
+  const cab=document.createElement('div');
+  cab.className='histServTitulo';
+  cab.textContent='Cambios registrados en el servidor';
+  box.append(cab);
+  const filas=entradas.slice(0,8).map(e=>{
+    const row=document.createElement('div');row.className='histRow histServidor';
+    const t=document.createElement('time');t.textContent=String(e.ts||'').slice(0,16).replace('T',' ');
+    const sp=document.createElement('span');
+    const quien=e.client||'desconocido';
+    const que=e.tool||'';
+    let extra='';
+    if(e.tool==='crear_actualizar_casilla'&&e.before&&e.after){
+      const cambios=[];
+      if(e.before.status!==e.after.status)cambios.push('estado '+e.before.status+' → '+e.after.status);
+      if(e.before.title!==e.after.title)cambios.push('título cambiado');
+      if(e.before.progress!==e.after.progress)cambios.push('avance '+e.before.progress+' → '+e.after.progress);
+      extra=cambios.length?' · '+cambios.join(', '):'';
+    }
+    sp.textContent=quien+' · '+que+extra;
+    row.append(t,sp);return row;
+  });
+  const frag=document.createElement('div');
+  frag.append(...filas);
+  box.append(frag);
+}
+
 function renderHistLink(){
   const n=node(editingId),box=$('histLink');
   if(!box)return;
   if(!n){box.hidden=true;return}
   const todas=leerHist()[n.id]||[];
-  if(!todas.length){box.hidden=true;return}
+  if(!todas.length&&!n.created){box.hidden=true;return}
   box.hidden=false;
-  $('histName').textContent=todas.length+(todas.length===1?' versión guardada':' versiones guardadas');
+  $('histName').textContent=(todas.length?todas.length+(todas.length===1?' versión guardada':' versiones guardadas'):'sin versiones anteriores');
   const lista=$('histList');
-  lista.replaceChildren(...todas.slice().reverse().slice(0,12).map((h,i)=>{
+  // Lo primero del historial es el nacimiento de la casilla, no una modificación.
+  const filaCreada=document.createElement('div');
+  filaCreada.className='histRow histCreada';
+  const tCreada=document.createElement('time');
+  tCreada.textContent=n.created||'sin fecha';
+  const spCreada=document.createElement('span');
+  spCreada.textContent=n.created?'Creación de la casilla':'Creada antes de registrar fechas';
+  filaCreada.append(tCreada,spCreada);
+  lista.replaceChildren(filaCreada,...todas.slice().reverse().slice(0,12).map((h,i)=>{
     const row=document.createElement('div');row.className='histRow';
     const t=document.createElement('time');t.textContent=fechaCorta(h.ts);
     const sp=document.createElement('span');sp.textContent=resumenEstado(h.estado||{});
@@ -544,6 +619,7 @@ function renderHistLink(){
     row.append(t,sp,b);
     return row;
   }));
+  renderHistServidor(n);
 }
 
 async function renderProcLink(){

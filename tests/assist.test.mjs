@@ -44,7 +44,7 @@ describe('inspectNode — hallazgos', () => {
 
   test('una casilla completa llega a 100 y sin avisos de datos', () => {
     const m = map([
-      node('a', { notes: 'Terminado cuando el test pasa en verde.', owner: 'D.J.', progress: 60, status: 'en-curso', links: ['https://example.org/x'] }),
+      node('a', { notes: 'Terminado cuando el test pasa en verde.', owner: 'Ana', progress: 60, status: 'en-curso', links: ['https://example.org/x'] }),
       node('b', { id: 'b' })
     ], [{ id: 'e1', from: 'a', to: 'b', label: '' }]);
     const r = assist.inspectNode(m, 'a');
@@ -111,7 +111,7 @@ describe('inspectNode — hallazgos', () => {
 describe('promptForNode — pregunta para la IA', () => {
   test('incluye los datos reales de la casilla y del grafo', () => {
     const m = map([
-      node('a', { title: 'Cerrar 0.9', notes: 'Falta el changelog', owner: 'D.J.' }),
+      node('a', { title: 'Cerrar 0.9', notes: 'Falta el changelog', owner: 'Ana' }),
       node('b', { id: 'b', title: 'Tests en verde', status: 'hecho' })
     ], [{ id: 'e1', from: 'a', to: 'b', label: '' }]);
     const p = assist.promptForNode(m, 'a');

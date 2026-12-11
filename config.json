@@ -2,7 +2,7 @@
   "format": "trail/1",
   "name": "Trail",
   "tagline": "Tablero de proyectos en formato trail/1",
-  "version": "0.25.0",
+  "version": "0.30.0",
   "features": [
     {
       "id": "pizarra",
@@ -221,6 +221,65 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.30.0",
+      "items": [
+        "**Incubadora**: el análisis señala qué casillas ya arrastran trabajo suficiente para ser su propio tablero (3+ dependencias, o 5+ subpasos con al menos una), y qué otras piden un proceso.",
+        "Herramienta MCP **`promover_idea`**: crea el tablero hijo, convierte los subpasos en casillas y deja la original enlazada con `subboard`.",
+        "El catálogo de herramientas sube a doce."
+      ]
+    },
+    {
+      "version": "0.29.0",
+      "items": [
+        "Nueva vista **Curso**: módulos con sus prácticas colgando, estado, avance y la forma de comprobar cada final.",
+        "El tablero se declara curso con `\"mode\": \"course\"`; desde la vista se puede activar en cualquier tablero.",
+        "Cada casilla admite `verify`: `file:` (evidencia en disco), `ai:` (lo evalúa una IA), `quiz:` (cuestionario) o `manual`.",
+        "Campo `kind` (`modulo`/`leccion`) para agrupar sin adivinar por el título; validado y aceptado por el MCP.",
+        "Sirve para cualquier materia: probado con un curso de ciberseguridad y otro de electricidad."
+      ]
+    },
+    {
+      "version": "0.28.1",
+      "items": [
+        "**Auditoría de contraste** en las diez vistas y en la ventana de la casilla: ningún texto por debajo de 3:1, ni en claro ni en oscuro.",
+        "Corregida una fuga de CSS que pintaba columnas de Kanban y nodos de Árbol en oscuro también con el tema claro.",
+        "La ventana de la casilla se ve entera en oscuro: lienzo, tarjeta, barra del mapa y camino al futuro.",
+        "Paleta del roadmap con colores que aguantan texto blanco; aviso de la papelera con estilo neutro."
+      ]
+    },
+    {
+      "version": "0.28.0",
+      "items": [
+        "**Punto rojo** en la papelera cuando hay algo sin revisar desde la última vez.",
+        "Cada tablero tiene **su papelera**: casillas y conexiones con fecha y autor de quien borró.",
+        "**Variantes**: lo aparcado no se pierde; deja la papelera y queda como camino conservado, con sus conexiones, para replantearlo después.",
+        "El servidor MCP ya **no borra**: `borrar_casilla` manda a la papelera y quitar una dependencia la archiva.",
+        "La ventana de la casilla muestra los **cambios registrados por cada IA** y empieza el historial por la **fecha de creación**.",
+        "**Tema oscuro completo**: Procesos y la ventana de la casilla heredan el tema elegido."
+      ]
+    },
+    {
+      "version": "0.27.0",
+      "items": [
+        "**Roadmap** rediseñado como línea del tiempo: puntos numerados, trazo recto con vuelta en el borde y detalle de casillas al tocar.",
+        "**Zonas**: cada conjunto muestra su **planta** y su etapa de crecimiento (Semilla, Brote, Planta, Árbol, Con fruto) según el avance real.",
+        "**Mapa** sustituye a Ramas: tableros como nodos de un árbol, raíz arriba y ramas colgando.",
+        "Modo oscuro completo: **Tabla**, **Guía** y las píldoras de estado.",
+        "Sin espacio muerto en Zonas y sin solapes: el alto se calcula con el contenido."
+      ]
+    },
+    {
+      "version": "0.26.0",
+      "items": [
+        "Menú **Vistas** en la cabecera: Tabla, Kanban, Roadmap, Árbol, Zonas, Ramas, Guía y Procesos dejan de ocupar la barra.",
+        "**Modo claro y oscuro** con interruptor junto al buscador; se recuerda en el navegador.",
+        "Nueva vista **Roadmap**: Ahora, Después y Futuro calculados del grafo, con la fecha de creación de cada casilla.",
+        "**Fecha de creación** (`created`) en las casillas nuevas, validada y aceptada por el MCP.",
+        "En **Zonas**, cada territorio lleva «Abrir este tablero» y al cambiar de tablero se conserva la vista.",
+        "Los enlaces a CSS y JS llevan la versión, para que el navegador no mezcle archivos viejos y nuevos."
+      ]
+    },
     {
       "version": "0.25.0",
       "items": [

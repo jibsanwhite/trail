@@ -69,7 +69,7 @@
   // ── Papelera ──────────────────────────────────────────────────────────────
   // Borrar no destruye: la casilla y sus conexiones se guardan con su fecha y
   // se pueden devolver. Las conexiones solo vuelven si sus dos extremos existen.
-  function aPapelera(model, ids, fecha) {
+  function aPapelera(model, ids, fecha, autor) {
     var borrar = {};
     for (var i = 0; i < lista(ids).length; i++) borrar[ids[i]] = true;
     var quedan = [];
@@ -92,6 +92,7 @@
       return {
         node: f.node,
         deletedAt: f.deletedAt,
+        deletedBy: texto(autor) || 'interfaz',
         edges: aristasFuera.filter(function (e) { return e.from === f.node.id || e.to === f.node.id; }),
       };
     });
@@ -100,6 +101,51 @@
       edges: aristasQuedan,
       trash: lista(model && model.trash).concat(entradas),
     };
+  }
+
+  // Un elemento de la papelera puede quedarse como camino aparcado: no cuenta
+  // para el avance, pero sus conexiones se conservan para proponer una ruta B.
+  function aVariantes(model, id, fecha) {
+    var trash = lista(model && model.trash);
+    var encontrada = null, resto = [];
+    for (var i = 0; i < trash.length; i++) {
+      var t = trash[i];
+      if (!encontrada && t && t.node && t.node.id === id) encontrada = t;
+      else resto.push(t);
+    }
+    if (!encontrada) return null;
+    return {
+      trash: resto,
+      variants: lista(model && model.variants).concat([{
+        node: encontrada.node,
+        edges: lista(encontrada.edges),
+        archivedAt: texto(fecha),
+        deletedAt: encontrada.deletedAt,
+        deletedBy: encontrada.deletedBy,
+      }]),
+    };
+  }
+
+  function restaurarVariante(model, id) {
+    var variants = lista(model && model.variants);
+    var entrada = null, resto = [];
+    for (var i = 0; i < variants.length; i++) {
+      var v = variants[i];
+      var n = v && v.node ? v.node : v;
+      if (!entrada && n && n.id === id) entrada = v;
+      else resto.push(v);
+    }
+    if (!entrada) return null;
+    var node = entrada.node || entrada;
+    var nodes = lista(model.nodes).concat([node]);
+    var existentes = {};
+    for (var j = 0; j < lista(model.edges).length; j++) existentes[model.edges[j].id] = true;
+    var ids = {};
+    for (var k = 0; k < nodes.length; k++) ids[nodes[k].id] = true;
+    var nuevas = lista(entrada.edges).filter(function (e) {
+      return e && !existentes[e.id] && ids[e.from] && ids[e.to];
+    });
+    return { nodes: nodes, edges: lista(model.edges).concat(nuevas), variants: resto, node: node, recuperadas: nuevas.length };
   }
 
   function restaurar(model, id) {
@@ -151,6 +197,8 @@
     hoy: hoy,
     aPapelera: aPapelera,
     restaurar: restaurar,
+    aVariantes: aVariantes,
+    restaurarVariante: restaurarVariante,
     historialAñadir: historialAñadir,
     historialDe: historialDe,
   };

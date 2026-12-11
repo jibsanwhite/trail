@@ -23,6 +23,14 @@
       "every": "semanal",
       "owner": "Admin",
       "phases": 1
+    },
+    {
+      "key": "revision-cambios-ia",
+      "title": "Revisión de cambios hechos por IA",
+      "steps": 6,
+      "every": "semanal",
+      "owner": "Admin",
+      "phases": 1
     }
   ]
 }

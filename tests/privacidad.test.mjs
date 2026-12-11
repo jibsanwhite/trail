@@ -12,7 +12,9 @@ import { dirname, join, relative, sep } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // Carpetas que no se publican o no se revisan.
-const IGNORAR = new Set(['.git', 'node_modules', 'data', 'coverage', '.vercel']);
+// `apps` vive solo en el servidor (no está en git ni la sirve nginx); no forma
+// parte del producto y sus nombres de negocio no viajan al repositorio.
+const IGNORAR = new Set(['.git', 'node_modules', 'data', 'coverage', '.vercel', 'apps']);
 // Archivos que no se publican (aunque existan en el equipo).
 const IGNORAR_ARCHIVOS = new Set([
   'deploy-panel.sh',
@@ -36,6 +38,7 @@ const PROHIBIDO = [
   // Personas
   P('da', 'riel'),
   P('dj', '\\s?alonso'),
+  P('D', '\\.', 'J', '\\.'),  // iniciales sueltas en notas o procesos
   P('dj', 'admin'),
   new RegExp(P('dj@[a-z0-9-]+\\.(local|internal)').source, 'i'),
   // Infraestructura
