@@ -6,6 +6,7 @@
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { request } from 'node:http';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -49,10 +50,12 @@ async function startServer(env) {
   const deadline = Date.now() + 5000;
   for (;;) {
     try {
-      const r = await fetch(base + '/healthz');
-      if (r.ok) break;
+      // Cualquier respuesta HTTP significa que ya escucha. /healthz puede
+      // contestar 421 si la prueba restringe los Host permitidos.
+      await fetch(base + '/healthz');
+      break;
     } catch { /* aún no escucha */ }
-    if (Date.now() > deadline) throw new Error('el servidor HTTP no arrancó: ' + stderr);
+    if (Date.now() > deadline) { child.kill(); throw new Error('el servidor HTTP no arrancó: ' + stderr); }
     await new Promise((r) => setTimeout(r, 50));
   }
 
@@ -104,7 +107,7 @@ describe('MCP por HTTP', () => {
       assert.ok(init.serverInfo.name);
 
       const lista = await s.rpc('tools/list');
-      assert.equal(lista.tools.length, 10);
+      assert.equal(lista.tools.length, 12);
 
       const mapas = await s.toolJson('listar_mapas');
       assert.equal(mapas.boards[0].key, 'ejemplo');
@@ -151,6 +154,93 @@ describe('MCP por HTTP', () => {
       const r = await s.rpc('tools/call', { name: 'cambiar_estado', arguments: { key: 'ejemplo', id: 'a', status: 'hecho' } });
       assert.equal(r.isError, true);
       assert.match(r.content[0].text, /solo lectura/);
+    } finally { s.close(); }
+  });
+
+  test('rechaza Host ajeno, Origin de navegador y cuerpo text/plain', async () => {
+    const s = await startServer();
+    const puerto = Number(new URL(s.base).port);
+    const init = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} });
+
+    function crudo(cabeceras) {
+      return new Promise((resolve, reject) => {
+        const req = request(
+          { host: '127.0.0.1', port: puerto, path: '/mcp', method: 'POST', headers: cabeceras },
+          (res) => {
+            let cuerpo = '';
+            res.on('data', (d) => { cuerpo += d; });
+            res.on('end', () => resolve({ status: res.statusCode, cuerpo }));
+          }
+        );
+        req.on('error', reject);
+        req.end(init);
+      });
+    }
+
+    try {
+      const hostAjeno = await crudo({
+        host: 'evil.example', 'content-type': 'application/json',
+        authorization: 'Bearer ' + TOKEN
+      });
+      assert.equal(hostAjeno.status, 421, 'un Host ajeno debe cortarse antes del token');
+
+      const origenAjeno = await crudo({
+        host: '127.0.0.1:' + puerto, origin: 'https://evil.example',
+        'content-type': 'application/json', authorization: 'Bearer ' + TOKEN
+      });
+      assert.equal(origenAjeno.status, 403);
+
+      const cuerpoSimple = await crudo({
+        host: '127.0.0.1:' + puerto, 'content-type': 'text/plain',
+        authorization: 'Bearer ' + TOKEN
+      });
+      assert.equal(cuerpoSimple.status, 415, 'un POST simple sin preflight no debe llegar al parser');
+
+      const propio = await crudo({
+        host: '127.0.0.1:' + puerto, 'content-type': 'application/json',
+        authorization: 'Bearer ' + TOKEN
+      });
+      assert.equal(propio.status, 200);
+      assert.equal(JSON.parse(propio.cuerpo).result.protocolVersion, '2024-11-05');
+    } finally { s.close(); }
+  });
+
+  test('TRAIL_MCP_ALLOWED_HOSTS y ALLOWED_ORIGINS abren solo lo declarado', async () => {
+    const s = await startServer({
+      TRAIL_MCP_ALLOWED_HOSTS: 'mcp.ejemplo.test',
+      TRAIL_MCP_ALLOWED_ORIGINS: 'https://panel.ejemplo.test'
+    });
+    const puerto = Number(new URL(s.base).port);
+    const init = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} });
+
+    function crudo(cabeceras) {
+      return new Promise((resolve, reject) => {
+        const req = request(
+          { host: '127.0.0.1', port: puerto, path: '/mcp', method: 'POST', headers: cabeceras },
+          (res) => {
+            let cuerpo = '';
+            res.on('data', (d) => { cuerpo += d; });
+            res.on('end', () => resolve({ status: res.statusCode, cuerpo }));
+          }
+        );
+        req.on('error', reject);
+        req.end(init);
+      });
+    }
+
+    try {
+      const declarado = await crudo({
+        host: 'mcp.ejemplo.test', origin: 'https://panel.ejemplo.test',
+        'content-type': 'application/json', authorization: 'Bearer ' + TOKEN
+      });
+      assert.equal(declarado.status, 200);
+
+      // Con lista explícita, loopback deja de estar permitido.
+      const loopback = await crudo({
+        host: '127.0.0.1:' + puerto, 'content-type': 'application/json',
+        authorization: 'Bearer ' + TOKEN
+      });
+      assert.equal(loopback.status, 421);
     } finally { s.close(); }
   });
 

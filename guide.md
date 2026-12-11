@@ -4,6 +4,25 @@ Trail es un tablero de proyecto en un solo archivo: casillas conectadas por flec
 
 > Esta guía vive dentro de la herramienta (pestaña **Guía**), se lee de `guide.md` y se actualiza con cada versión. Si una función nueva no aparece aquí, la prueba `tests/guia.test.mjs` falla: esa es la garantía de que la guía no se queda atrás.
 
+## Borrar sin perder
+
+Nada se borra de verdad. Lo que quitas de un tablero va a **su papelera**, que vive
+dentro del propio archivo del tablero: viaja con él y se respalda con él. Las
+conexiones de la casilla se guardan en su entrada y vuelven si la recuperas.
+
+- **Punto rojo en la papelera**: si hay algo sin revisar desde la última vez que
+  la abriste, el icono muestra un contador rojo. Al abrirla se apaga.
+- **Recuperar**: devuelve la casilla al tablero con sus conexiones.
+- **Como variante**: la saca de la papelera y la guarda como **camino aparcado**.
+  No cuenta para el avance ni aparece en la pizarra, pero conserva sus conexiones
+  y se puede devolver al tablero cuando convenga. Sirven para no perder una vía
+  descartada y poder replantearla más adelante.
+- **Borrar del todo**: lo único que elimina de verdad, y siempre a mano.
+
+La regla vale también para las conexiones MCP: `borrar_casilla` manda a la
+papelera y quitar una dependencia archiva la conexión. Ninguna herramienta del
+servidor borra de forma definitiva.
+
 ## 1. Abrir un mapa
 
 - El selector **Tablero** de la barra lateral cambia de mapa.
@@ -89,8 +108,36 @@ el día: *¿qué puedo hacer ahora y qué me está frenando?*
 - **Tabla** lista las casillas en filas, útil para revisar de un vistazo.
 - **Kanban** reparte las casillas en cuatro columnas fijas —idea, en curso,
   bloqueado y hecho— con botones para mover una casilla de columna sin abrirla.
+- **Curso** convierte el tablero en una ruta de aprendizaje: los módulos llevan
+  sus prácticas colgando, con el estado, el avance y **cómo se comprueba cada
+  final**. Un tablero es curso cuando su JSON lleva `"mode": "course"`; desde la
+  propia vista se puede activar en un tablero normal.
+  La comprobación se declara por casilla en el campo `verify`:
+  `file:ruta` (existe el archivo o la evidencia), `ai:regla` (lo evalúa una IA),
+  `quiz:id` (cuestionario) o `manual` (lo marcas tú). Sirve para cualquier
+  materia: el mismo motor vale para ciberseguridad, electricidad o idiomas.
+- **Roadmap** es una **línea del tiempo serpenteante**: cada etapa es un punto
+  numerado con su recuento y su avance, unidos por un trazo recto que, al llegar al
+  borde, da la vuelta y sigue en sentido contrario. Al tocar un punto, debajo se
+  abre la lista de sus casillas. El último punto es el **Destino**.
+- **Árbol** enseña el tablero como un tronco con ramas: cada tablero hijo se abre
+  dentro de su casilla, con sus progresos y sus bloqueos, sin cambiar de pantalla.
+- **Zonas** muestra cada conjunto como una planta y su **etapa de crecimiento**
+  sale del avance real: **Semilla** (0–10 %), **Brote** (11–30), **Planta** (31–60),
+  **Árbol** (61–90) y **Con fruto** (91–100). Con subtableros, cada zona lleva
+  **Abrir →**; sin subtableros, las zonas son los grupos del propio tablero y sus
+  chips abren la casilla.
+- **Mapa** dibuja los tableros como nodos unidos por curvas: el tamaño no engaña,
+  el color de la izquierda indica la etapa de crecimiento y el borde violeta marca
+  el tablero abierto. Un clic entra en ese tablero. Sustituye a la antigua vista
+  Ramas, que era un índice disfrazado de mapa.
 - **Guía** muestra la documentación de la herramienta dentro de la propia
   herramienta.
+
+Las vistas **Tabla, Kanban, Roadmap, Árbol, Zonas, Ramas, Guía y Procesos** viven
+en el desplegable **Vistas** de la cabecera, para no llenar la barra. Al lado del
+buscador está el interruptor de **modo claro / oscuro**, que se recuerda en este
+navegador.
 - **Procesos** reúne los procedimientos del negocio (ver el apartado siguiente).
 
 **Atajos de teclado** (funcionan cuando no estás escribiendo en un campo):
@@ -257,6 +304,8 @@ El servidor `server.mjs` expone el mapa a un agente por MCP, con estas herramien
 - `analizar_mapa` — el mismo análisis determinista, en JSON.
 - `proyectar_camino` — el camino al futuro de una casilla: requisitos en orden, camino crítico, desbloqueos y siguiente paso.
 - `historial_auditoria` — las últimas escrituras hechas por clientes MCP, con cliente, casilla y antes/después.
+- `promover_idea` — convierte una casilla en su propio tablero: crea el mapa hijo, pasa sus subpasos a casillas y deja la original enlazada con `subboard`.
+- `borrar_casilla` — envía una casilla a la papelera del tablero; **ninguna conexión MCP borra de verdad**, ni casillas ni conexiones.
 - `exportar_mapa` — el mapa como Markdown o JSON.
 
 Cada escritura por MCP queda en `boards/.audit.log` (una línea JSON por cambio) con el cliente que la hizo, la casilla y el antes/después. `RUTA_AUDIT_LOG` cambia el destino del registro. Con `TRAIL_MCP_READONLY=1` el servidor arranca en **solo lectura**: rechaza crear o modificar y deja consultar, que es lo que conviene dar a una IA que solo debe mirar.
