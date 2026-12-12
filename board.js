@@ -363,6 +363,8 @@ function openDeleteDialog(){
   $('deleteConfirm').disabled=!localBoards().some(b=>b.key===BOARD_KEY);
   $('deleteDialog').showModal();
 }
+$('boardMeta').onclick=abrirMaterias;
+$('materiasForm').addEventListener('submit',guardarMaterias);
 $('deleteBoard').onclick=openDeleteDialog;
 $('deleteCancel').onclick=()=>$('deleteDialog').close();
 $('deleteConfirm').onclick=()=>{
@@ -399,6 +401,35 @@ function save(){
     }
     if(localOk)storageState(true);else storageState(false);
   },500);
+}
+
+// ── Materias y tipo del curso ──
+// Etiquetas libres, normalizadas a minúsculas y guiones, para poder filtrar.
+function normalizarMaterias(txt){
+  return [...new Set(String(txt||'').split(',').map(v=>v.trim().toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''))
+    .filter(v=>v.length>0&&v.length<24))].slice(0,6);
+}
+function materiasDelCurso(){
+  return normalizarMaterias((model.materia||[]).join(','));
+}
+function abrirMaterias(){
+  const sel=$('cursoTipo'),txt=$('cursoMaterias');
+  if(!sel||!txt)return;
+  sel.value=model.tipo||'';
+  txt.value=materiasDelCurso().join(', ');
+  $('materiasDialog').showModal();
+  txt.focus();
+}
+function guardarMaterias(ev){
+  ev.preventDefault();
+  const antes=JSON.stringify([model.materia||[],model.tipo||'']);
+  model.materia=normalizarMaterias($('cursoMaterias').value);
+  model.tipo=$('cursoTipo').value||'';
+  if(JSON.stringify([model.materia,model.tipo])!==antes){
+    save();render();toast('Materias guardadas.');
+  }
+  $('materiasDialog').close();
 }
 function snapshot(){return JSON.stringify(model)}
 // ── Historial por casilla ──
@@ -983,139 +1014,121 @@ function verifyInfo(n){
   if(v==='manual')return{tipo:'manual',etiqueta:'Manual',detalle:''};
   return{tipo:'otro',etiqueta:v,detalle:''};
 }
-function courseDraw(){
-  const cont=$('courseWrap');if(!cont)return;
-  const nodes=model.nodes||[], edges=model.edges||[];
-  if(model.mode!=='course'){
-    const vacio=el('div','cursoVacio');
-    vacio.append(el('h2',null,'Este tablero no está en modo curso'));
-    vacio.append(el('p',null,'Un curso es el mismo archivo: cambia sólo el modo y añade a cada casilla cómo se comprueba su final. Sirve para cualquier materia — ciberseguridad, electricidad, idiomas, oficios.'));
-    const cod=el('pre','cursoCodigo');
-    cod.textContent='{\n  "mode": "course",\n  "nodes": [\n    { "id": "m1", "title": "Módulo 1", "verify": "file:labs/x.flag" }\n  ]\n}';
-    vacio.append(cod);
-    const b=el('button','btn primary','Convertir este tablero en curso');b.type='button';
-    b.onclick=()=>{change(()=>{model.mode='course'});toast('Modo curso activado en este tablero.');switchView('curso')};
-    vacio.append(b);
-    cont.replaceChildren(vacio);
-    return;
+// Catálogo: la puerta a los cursos cuando hay más de uno.
+async function cursoCatalogo(cont,conConversion){
+  let cursos=[],aviso='',origen='cursos.json';
+  try{
+    const r=await fetch('cursos.json',{cache:'no-store'});
+    if(r.ok)cursos=(await r.json()).cursos||[];
+    else aviso='cursos.json respondió '+r.status;
+  }catch(e){aviso='no se pudo leer cursos.json ('+e.message+')'}
+  // Siguiente intento: el manifiesto en la raíz del panel (mismo host, otra ruta).
+  if(!cursos.length){
+    try{
+      const r=await fetch('../cursos.json',{cache:'no-store'});
+      if(r.ok){const d=await r.json();cursos=d.cursos||[];if(cursos.length)origen='/cursos.json';}
+    }catch{}
   }
-  const deps=new Map();nodes.forEach(n=>deps.set(n.id,[]));
-  const ids=new Set(nodes.map(n=>n.id));
-  for(const e of edges){if(deps.has(e.from)&&ids.has(e.to))deps.get(e.from).push(e.to)}
-  const dependientes=new Map();nodes.forEach(n=>dependientes.set(n.id,0));
-  for(const e of edges){if(dependientes.has(e.to))dependientes.set(e.to,dependientes.get(e.to)+1)}
-  const depth=new Map();
-  const calc=(id,seen)=>{if(depth.has(id))return depth.get(id);if(seen.has(id))return 0;seen.add(id);
-    const ds=deps.get(id)||[];const v=ds.length?1+Math.max(...ds.map(d=>calc(d,seen))):0;seen.delete(id);depth.set(id,v);return v};
-  nodes.forEach(n=>calc(n.id,new Set()));
-  const porProf=(a,b)=>(depth.get(a.id)-depth.get(b.id))||String(a.created||'').localeCompare(String(b.created||''))||a.title.localeCompare(b.title,'es');
-  const orden=nodes.slice().sort(porProf);
-
-  // Un curso se mide por sus prácticas: los módulos son agrupaciones, no etapas.
-  const practicas=nodes.filter(n=>n.kind!=='modulo');
-  const hechas=practicas.filter(n=>n.status==='hecho').length;
-  const pct=practicas.length?Math.round(100*hechas/practicas.length):0;
-  const modulosN=nodes.filter(n=>n.kind==='modulo').length;
-  const autos=nodes.filter(n=>verifyInfo(n)&&verifyInfo(n).tipo!=='manual').length;
-
+  // Sin manifiesto al lado (la web puede venir de otra copia): lo sirve la API.
+  if(!cursos.length){
+    try{
+      const r=await fetch('api/cursos',{cache:'no-store'});
+      if(r.ok){const d=await r.json();cursos=d.cursos||[];if(cursos.length)origen='api/cursos';}
+      else aviso+=' · api/cursos respondió '+r.status;
+    }catch(e){aviso+=' · api/cursos: '+e.message}
+  }
+  // Último recurso: la lista de tableros, que no trae estructura.
+  if(!cursos.length){
+    try{
+      const r=await fetch('api/boards',{cache:'no-store'});
+      if(r.ok){
+        const d=await r.json();
+        cursos=(d.boards||[]).filter(b=>b.mode==='course').map(b=>({key:b.key,title:b.title,modulos:0,practicas:b.nodes,hechas:0,pct:0,parcial:true}));
+        if(cursos.length)origen='api/boards';
+      }
+    }catch{}
+  }
   const cab=el('header','cursoCab');
   const izq=el('div','cursoCabTxt');
-  izq.append(el('span','cursoChip','Curso'));
-  izq.append(el('h1',null,model.title));
-  izq.append(el('p',null,(model.description||'Ruta de aprendizaje')+' · '+modulosN+' módulos · '+practicas.length+' prácticas · '+autos+' con verificación automática'));
-  const der=el('div','cursoProg');
-  const barra=el('div','cursoBar');const rell=el('span');rell.style.width=pct+'%';barra.append(rell);
-  der.append(el('strong',null,pct+'%'),barra,el('small',null,hechas+' de '+practicas.length+' prácticas hechas'));
-  cab.append(izq,der);
-  cont.replaceChildren(cab);
-
+  izq.append(el('span','cursoChip','Cursos'));
+  izq.append(el('h1',null,'Tus cursos'));
+  izq.append(el('p',null,cursos.length?(cursos.length+(cursos.length===1?' curso':' cursos')+' en el servidor. Elige uno para seguir.'):('No hay ningún curso disponible.'+(aviso?' · '+aviso:''))));
+  // De dónde salió la lista: sirve para saber qué copia del sitio estás viendo.
+  izq.append(el('span','cursoFuente',(cursos.some(c=>c.parcial)?'fuente: '+origen:'fuente: '+origen)+' · '+cursos.length));
+  cab.append(izq);
   const cuerpo=el('div','cursoCuerpo');
-  // Cada casilla sabe a qué módulo pertenece: ella misma si es módulo, o el
-  // primer antecesor marcado como módulo. Explícito, sin adivinar por el título.
-  const porId=new Map(nodes.map(n=>[n.id,n]));
-  const moduloDe=(n)=>{
-    if(n.kind==='modulo')return null;
-    const visto=new Set();
-    const cola=[...(deps.get(n.id)||[])];
-    while(cola.length){
-      const id=cola.shift();
-      if(visto.has(id))continue;
-      visto.add(id);
-      const x=porId.get(id);
-      if(!x)continue;
-      if(x.kind==='modulo')return x.id;
-      cola.push(...(deps.get(x.id)||[]));
-    }
-    return null;
-  };
-  const secciones=new Map();
-  const sueltas=[];
-  for(const n of orden){
-    if(n.kind==='modulo'){secciones.set(n.id,[]);continue}
-    const mod=moduloDe(n);
-    if(mod&&secciones.has(mod))secciones.get(mod).push(n);
-    else sueltas.push(n);
+  if(!cursos.length){
+    const vacio=el('section','modulo');
+    vacio.append(el('p','moduloVacio','Para que un tablero sea curso, añade \"mode\": \"course\" a su JSON y marca cada práctica con kind y verify.'));
+    cuerpo.append(vacio);
   }
-  const modulos=orden.filter(n=>n.kind==='modulo');
+  for(const c of cursos){
+    const card=el('article','cursoCard');
+    const top=el('div','cursoCardTop');
+    top.append(el('strong',null,c.title),el('span','cursoCardPct',c.pct+'%'));
+    card.append(top);
+    if(c.description)card.append(el('p','cursoCardDesc',c.description));
+    const meta=el('span','cursoCardMeta',c.parcial?(c.practicas+' casillas · sin manifiesto'):[c.modulos+' módulos',c.practicas+' prácticas',c.laboratorios+' laboratorios',c.hechas+' hechas'].join(' · '));
+    card.append(meta);
+    const barra=el('div','cursoBar');const rell=el('span');rell.style.width=c.pct+'%';barra.append(rell);
+    card.append(barra);
+    card.onclick=()=>{location.href='?board='+encodeURIComponent(c.key)+'&view=curso'};
+    cuerpo.append(card);
+  }
+  if(conConversion){
+    const caja=el('section','modulo');
+    const t=el('div','moduloTit');
+    t.append(el('h2',null,'¿Este tablero es un curso?'));
+    t.append(el('span','moduloMeta','Se marca con \"mode\": \"course\" en su JSON; después cada práctica lleva kind y verify.'));
+    caja.append(t);
+    const btn=el('button','btn','Convertir «'+model.title+'» en curso');btn.type='button';
+    btn.onclick=()=>{change(()=>{model.mode='course'});toast('Modo curso activado.');switchView('curso')};
+    caja.append(btn);
+    cuerpo.append(caja);
+  }
+  cont.replaceChildren(cab,cuerpo);
+}
 
-  const pintarLeccion=(n,indent)=>{
-    const card=el('article','leccion'+(n.status==='hecho'?' hecha':'')+(n.status==='bloqueado'?' bloq':''));
-    card.style.marginLeft=(indent*18)+'px';
-    const punto=el('span','leccionPunto');
-    punto.dataset.estado=n.status;
-    const txt=el('div','leccionTxt');
-    const linea=el('div','leccionLinea');
-    linea.append(el('strong',null,n.title));
-    const v=verifyInfo(n);
-    if(v){
-      const chip=el('span','verifChip '+v.tipo,v.etiqueta);
-      chip.title=v.detalle?(v.tipo==='archivo'?'Comprueba el archivo '+v.detalle:'Lo evalúa la IA con la regla '+v.detalle):'Se marca a mano';
-      linea.append(chip);
-    }
-    txt.append(linea);
-    const meta=[statuses[n.status]||n.status];
-    if(n.progress!==null&&n.progress!==undefined)meta.push(n.progress+'%');
-    if(n.status==='bloqueado'){
-      const pend=(deps.get(n.id)||[]).filter(id=>{const x=porId.get(id);return x&&x.status!=='hecho'});
-      if(pend.length)meta.push('requiere '+(porId.get(pend[0])?.title||pend[0]));
-    }
-    txt.append(el('span','leccionMeta',meta.join(' · ')));
-    card.append(punto,txt);
-    card.onclick=()=>editNode(n);
-    return card;
-  };
 
-  for(const mod of modulos){
-    const sec=el('section','modulo');
-    const cab2=el('div','moduloCab');
-    const m=el('div','moduloTit');
-    m.append(el('h2',null,mod.title));
-    const hijos=secciones.get(mod.id)||[];
-    // El módulo se mide por sus prácticas, no por lo que diga su campo: así
-    // nunca se queda desfasado cuando se cierra una práctica suelta.
-    const hechasHijos=hijos.filter(h=>h.status==='hecho').length;
-    const pctMod=hijos.length?Math.round(100*hechasHijos/hijos.length):(Number(mod.progress)||0);
-    const estadoMod=hijos.length?(hechasHijos===hijos.length?'hecho':(hechasHijos?'en-curso':'idea')):mod.status;
-    const metas=[hechasHijos+'/'+hijos.length+' prácticas',pctMod+'%'];
-    m.append(el('span','moduloMeta',metas.join(' · ')));
-    cab2.append(m,el('span','moduloEstado '+estadoMod,estadoMod==='hecho'?'completo':(estadoMod==='en-curso'?'en curso':(estadoMod==='bloqueado'?'bloqueado':'pendiente'))));
-    sec.append(cab2);
-    const pbar=el('div','moduloBar');const span=el('span');span.style.width=pctMod+'%';pbar.append(span);
-    sec.append(pbar);
-    for(const h of hijos)sec.append(pintarLeccion(h,0));
-    if(!hijos.length)sec.append(el('p','moduloVacio','Sin prácticas colgando todavía.'));
-    cuerpo.append(sec);
+// El visor del curso, a prueba de páginas viejas: si la página no lo trae,
+// se pide al panel (mismo host, raíz) junto con sus estilos.
+let visorPedido=false;
+function cargarVisor(alTerminar){
+  if(window.Curso){alTerminar();return}
+  if(!document.querySelector('link[data-visor]')){
+    const l=document.createElement('link');
+    l.rel='stylesheet';l.href='/shared/curso.css?v='+Date.now();l.dataset.visor='1';
+    document.head.appendChild(l);
   }
-  if(sueltas.length){
-    const sec=el('section','modulo sueltas');
-    const cab3=el('div','moduloCab');
-    const t=el('div','moduloTit');t.append(el('h2',null,'Otras etapas'));
-    cab3.append(t);
-    sec.append(cab3);
-    for(const n of sueltas)sec.append(pintarLeccion(n,0));
-    cuerpo.append(sec);
+  if(visorPedido){setTimeout(()=>{if(window.Curso)alTerminar()},1500);return}
+  visorPedido=true;
+  const s=document.createElement('script');
+  s.src='/shared/curso.js?v='+Date.now();
+  s.onload=()=>{visorPedido=false;alTerminar()};
+  s.onerror=()=>{visorPedido=false;const p=document.querySelector('#courseWrap .pend');
+    if(p)p.textContent='No se pudo cargar el visor del curso. Recarga con Ctrl+Shift+R.'};
+  document.head.appendChild(s);
+}
+function courseDraw(){
+  const cont=$('courseWrap');if(!cont)return;
+  if(model.mode!=='course'){
+    // Una dirección, un significado: si no es curso, esto es el catálogo.
+    try{history.replaceState(null,'','?view=cursos')}catch{}
+    cursoCatalogo(cont,true);return;
   }
-  cont.append(cuerpo);
+  if(!window.Curso){
+    // Una copia vieja de la página puede no traer el visor. En vez de dejarlo
+    // en blanco, se pide al panel: /shared/curso.js vive en la raíz del mismo host.
+    cargarVisor(()=>courseDraw());
+    cont.replaceChildren(el('div','pend','Cargando el visor del curso…'));
+    return;
+  }
+  // El dibujo vive en curso.js, compartido con el panel.
+  Curso.pintar(cont,model,{onEditar:editNode,onTodos:()=>{
+    // Cada cosa en su dirección: el catálogo tiene la suya (?view=cursos).
+    try{history.replaceState(null,'','?view=cursos')}catch{}
+    cursoCatalogo(cont,false);
+  }});
 }
 
 // Niveles del camino: 0 = se puede empezar hoy; n+1 = espera a la etapa n.
@@ -1739,7 +1752,7 @@ function abrirPapelera(){
   $('trashDialog').showModal();
 }
 
-function render(){marcarPapelera();document.title=PRODUCT.name+' · '+model.title;$('boardTitle').textContent=model.title;const ct=$('crumbTitle');if(ct)ct.textContent=model.title;$('counts').replaceChildren(el('span',null,plural(model.nodes.length,'casilla','casillas')),el('span','sepDot'),el('span',null,plural(model.edges.length,'conexión','conexiones')));cards.clear();$('cards').replaceChildren(...model.nodes.map(renderCard));drawWires();indexDraw();analysisDraw();drawView(view);$('empty').hidden=model.nodes.length>0;if(projectionId)paintProjection();$('undo').disabled=!past.length;$('redo').disabled=!future.length;$('connectTool').disabled=model.nodes.length<2;cameraDraw()}
+function render(){marcarPapelera();const bm=$('boardMeta');if(bm)bm.hidden=model.mode!=='course';document.title=PRODUCT.name+' · '+model.title;$('boardTitle').textContent=model.title;const ct=$('crumbTitle');if(ct)ct.textContent=model.title;$('counts').replaceChildren(el('span',null,plural(model.nodes.length,'casilla','casillas')),el('span','sepDot'),el('span',null,plural(model.edges.length,'conexión','conexiones')));cards.clear();$('cards').replaceChildren(...model.nodes.map(renderCard));drawWires();indexDraw();analysisDraw();drawView(view);$('empty').hidden=model.nodes.length>0;if(projectionId)paintProjection();$('undo').disabled=!past.length;$('redo').disabled=!future.length;$('connectTool').disabled=model.nodes.length<2;cameraDraw()}
 function closeSide(){$('side').classList.remove('open');$('shade').classList.remove('open');$('openSide').setAttribute('aria-expanded','false')}
 $('openSide').onclick=()=>{$('side').classList.add('open');$('shade').classList.add('open');$('openSide').setAttribute('aria-expanded','true')};$('closeSide').onclick=closeSide;$('shade').onclick=closeSide;
 // ── Panel lateral plegable (escritorio) ──
@@ -1873,7 +1886,7 @@ function switchView(v){view=v;setMode('select');closeNodeMenu();
   $('guideView').hidden=v!=='guide';
   if($('todayView'))$('todayView').hidden=v!=='hoy';
   if($('kanbanView'))$('kanbanView').hidden=v!=='kanban';
-  if($('courseView'))$('courseView').hidden=v!=='curso';
+  if($('courseView'))$('courseView').hidden=!(v==='curso'||v==='cursos');
   if($('roadmapView'))$('roadmapView').hidden=v!=='roadmap';
   if($('arbolView'))$('arbolView').hidden=v!=='arbol';
   if($('zonasView'))$('zonasView').hidden=v!=='zonas';
@@ -1882,10 +1895,10 @@ function switchView(v){view=v;setMode('select');closeNodeMenu();
   for(const [b,t] of [['viewToday','hoy'],['viewBoard','board'],['viewTable','table'],['viewKanban','kanban'],['viewCurso','curso'],['viewRoadmap','roadmap'],['viewArbol','arbol'],['viewZonas','zonas'],['viewRamas','ramas'],['viewGuide','guide'],['viewProcesses','processes']]){
     const btn=$(b);if(!btn)continue;btn.classList.toggle('active',t===v);btn.setAttribute('aria-pressed',String(t===v));
   }
-  const enMenu=['table','kanban','curso','roadmap','arbol','zonas','ramas','guide','processes'].includes(v);
+  const enMenu=['table','kanban','curso','cursos','roadmap','arbol','zonas','ramas','guide','processes'].includes(v);
   if($('viewsBtn')){
     $('viewsBtn').classList.toggle('active',enMenu);
-    const nombre={table:'Tabla',kanban:'Kanban',curso:'Curso',roadmap:'Roadmap',arbol:'Árbol',zonas:'Zonas',ramas:'Mapa',guide:'Guía',processes:'Procesos'}[v];
+    const nombre={table:'Tabla',kanban:'Kanban',curso:'Curso',cursos:'Cursos',roadmap:'Roadmap',arbol:'Árbol',zonas:'Zonas',ramas:'Mapa',guide:'Guía',processes:'Procesos'}[v];
     const et=$('viewsBtn').querySelector('.viewsNombre');
     if(et)et.textContent=nombre||'Vistas';
   }
@@ -1897,6 +1910,7 @@ function drawView(v){
   else if(v==='hoy')todayDraw();
   else if(v==='kanban')kanbanDraw();
   else if(v==='curso')courseDraw();
+  else if(v==='cursos')cursoCatalogo($('courseWrap'),false);
   else if(v==='roadmap')roadmapDraw();
   else if(v==='arbol')arbolDraw();
   else if(v==='zonas')zonasDraw();

@@ -1,5 +1,18 @@
 # Cambios
 
+## 0.31.0 — 2026-12-12
+
+- **Visor de curso compartido** (`curso.js` + `curso.css`): la vista de curso se
+  saca de `board.js` y la usan igual la web de Trail y la pestaña del panel. Si
+  una página vieja no trae el visor, se pide su copia publicada en el panel y la
+  vista sigue funcionando en vez de quedarse en blanco.
+- **Catálogo con rutas de reserva**: si el manifiesto `cursos.json` no está al
+  lado de la página, se prueba su copia en la raíz del panel, después la API de
+  cursos y por último la lista de tableros. La vista dice siempre de dónde salió.
+- **Materias y tipo** (`materia`, `tipo`): clasificación en dos ejes separados,
+  validada en `analyze.js`, editables desde el botón de la barra lateral y
+  filtrables en el catálogo del panel.
+
 ## 0.25.0 — 2026-12-08
 
 - **Servidor MCP por HTTP** (`http.mjs`): las mismas diez herramientas que por stdio, con `Authorization: Bearer` obligatorio y `GET /healthz` para saber si está vivo. Pensado para clientes que no lanzan procesos locales.

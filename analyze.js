@@ -43,6 +43,17 @@
     if (model.format !== VERSION) problems.push('format debe ser "trail/1" (viene: ' + JSON.stringify(model.format) + ')');
     if (!isStr(model.key) || !/^[a-z0-9-]{2,64}$/.test(model.key)) problems.push('key debe ser a-z0-9- entre 2 y 64 caracteres');
     if (model.mode !== undefined && ['board', 'course'].indexOf(model.mode) < 0) problems.push('mode debe ser "board" o "course"');
+    // Materias y tipo son opcionales; si vienen, tienen que ser coherentes.
+    var TIPOS = ['ruta', 'destreza', 'desde-cero', 'buenas-practicas'];
+    if (model.materia !== undefined) {
+      if (!Array.isArray(model.materia)) problems.push('materia debe ser una lista de etiquetas');
+      else if (model.materia.length > 6) problems.push('materia admite como mucho 6 etiquetas');
+      else for (var i = 0; i < model.materia.length; i++) {
+        var t = model.materia[i];
+        if (typeof t !== 'string' || !/^[a-z0-9-]{1,23}$/.test(t)) problems.push('materia no válida: ' + String(t));
+      }
+    }
+    if (model.tipo !== undefined && model.tipo !== '' && TIPOS.indexOf(model.tipo) < 0) problems.push('tipo no válido: ' + String(model.tipo));
     if (!isStr(model.title) || !model.title.trim() || model.title.length > 120) problems.push('title debe ser texto no vacío de hasta 120 caracteres');
     if (!Array.isArray(model.nodes)) problems.push('nodes debe ser una lista');
     if (!Array.isArray(model.edges)) problems.push('edges debe ser una lista');
