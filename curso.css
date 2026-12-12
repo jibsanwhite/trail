@@ -1,0 +1,84 @@
+/* curso.css — la vista de curso, compartida por Trail y por TKPanel.
+   Sin dependencias: si el anfitrión define --line/--muted los usa; si no,
+   cae a valores neutros para que también se vea bien fuera de Trail. */
+/* ── Vista Curso ────────────────────────────────────────────────────────── */
+.courseView{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:18px 20px 60px}
+.courseWrap{max-width:880px;margin:0 auto}
+.cursoCab{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;background:#fff;border:1px solid var(--line,#e2ddf0);border-radius:16px;padding:18px 20px;box-shadow:0 2px 10px rgba(28,20,48,.05);margin-bottom:18px}
+.cursoCabTxt{min-width:0}
+.cursoChip{display:inline-block;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;font-weight:760;color:#5b3f8f;background:#efe7fb;border-radius:999px;padding:3px 9px;margin-bottom:7px}
+.cursoCab h1{margin:0 0 3px;font-size:21px;letter-spacing:-.6px;line-height:1.2}
+.cursoCab p{margin:0;font-size:12.5px;color:var(--muted,#6b6478)}
+.cursoProg{flex:0 0 168px;display:flex;flex-direction:column;gap:5px;align-items:flex-end;text-align:right}
+.cursoProg strong{font-size:22px;letter-spacing:-.8px}
+.cursoBar{width:100%;height:7px;border-radius:99px;background:#ece7f5;overflow:hidden}
+.cursoBar span{display:block;height:100%;background:linear-gradient(90deg,#8f74c9,#5b3f8f);border-radius:99px}
+.cursoProg small{font-size:11px;color:var(--muted,#6b6478)}
+.cursoCuerpo{display:flex;flex-direction:column;gap:12px}
+.modulo{background:#fff;border:1px solid var(--line,#e2ddf0);border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 4px rgba(28,20,48,.04)}
+.moduloCab{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.moduloTit{min-width:0}
+.moduloTit h2{margin:0 0 2px;font-size:14.5px;letter-spacing:-.3px;line-height:1.25}
+.moduloMeta{font-size:11.2px;color:var(--muted,#6b6478)}
+.moduloEstado{font-size:10px;letter-spacing:.7px;text-transform:uppercase;font-weight:750;border-radius:999px;padding:2px 8px;flex:0 0 auto}
+.moduloEstado.hecho{background:#e2f2e6;color:#2c5f38}
+.moduloEstado.en-curso{background:#e3ecff;color:#2f4a8a}
+.moduloEstado.bloqueado{background:#fbe4e4;color:#8f2f2f}
+.moduloEstado.idea{background:#f1ecfa;color:#5b3f8f}
+.moduloBar{height:5px;border-radius:99px;background:#eee9f6;overflow:hidden}
+.moduloBar span{display:block;height:100%;background:#8f74c9;border-radius:99px}
+.moduloVacio{margin:0;font-size:11.5px;color:var(--muted,#6b6478);font-style:italic}
+.leccion{display:flex;gap:10px;align-items:flex-start;padding:8px 9px;border-radius:10px;border:1px solid transparent;cursor:pointer}
+.leccion:hover{background:#f8f5ff;border-color:#e4daf5}
+.leccion.hecha{opacity:.92}
+.leccion.bloq{opacity:.75}
+.leccionPunto{width:11px;height:11px;border-radius:50%;margin-top:4px;flex:0 0 auto;background:#cfc7dc}
+.leccionPunto[data-estado="hecho"]{background:#3f8f5c}
+.leccionPunto[data-estado="en-curso"]{background:#c48a2a}
+.leccionPunto[data-estado="bloqueado"]{background:#c04a4a}
+.leccionTxt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.leccionLinea{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.leccionLinea strong{font-size:12.8px;font-weight:620}
+.verifChip{font-size:9.5px;letter-spacing:.5px;text-transform:uppercase;font-weight:750;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.verifChip.archivo{background:#e6f2ec;color:#2c5f38}
+.verifChip.ia{background:#efe7fb;color:#5b3f8f}
+.verifChip.quiz{background:#e3ecff;color:#2f4a8a}
+.verifChip.manual{background:#f2f0f5;color:#5f5a6b}
+.leccionMeta{font-size:11px;color:var(--muted,#6b6478)}
+.cursoVacio{max-width:640px;margin:6vh auto;background:#fff;border:1px solid var(--line,#e2ddf0);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.cursoVacio h2{margin:0;font-size:18px;letter-spacing:-.4px}
+.cursoVacio p{margin:0;font-size:13px;line-height:1.55;color:var(--muted,#6b6478)}
+.cursoCodigo{margin:0;background:#2c2836;color:#f2eeff;border-radius:10px;padding:12px 14px;font-size:11.5px;line-height:1.5;overflow:auto}
+.cursoVacio .btn{align-self:flex-start}
+[data-theme="dark"] .cursoCab,[data-theme="dark"] .modulo,[data-theme="dark"] .cursoVacio{background:#1c1927;border-color:#332e45;box-shadow:none}
+[data-theme="dark"] .cursoChip{background:#2b2542;color:#c8b8ee}
+[data-theme="dark"] .cursoBar,[data-theme="dark"] .moduloBar{background:#332e45}
+[data-theme="dark"] .leccion:hover{background:#241f33;border-color:#3a3350}
+[data-theme="dark"] .moduloEstado.hecho{background:#1f3a2c;color:#8fd8ac}
+[data-theme="dark"] .moduloEstado.en-curso{background:#233049;color:#a9c2f0}
+[data-theme="dark"] .moduloEstado.bloqueado{background:#3d2226;color:#f0a3a3}
+[data-theme="dark"] .moduloEstado.idea{background:#2b2542;color:#c8b8ee}
+[data-theme="dark"] .verifChip.archivo{background:#1f3a2c;color:#8fd8ac}
+[data-theme="dark"] .verifChip.ia{background:#2b2542;color:#c8b8ee}
+[data-theme="dark"] .verifChip.quiz{background:#233049;color:#a9c2f0}
+[data-theme="dark"] .verifChip.manual{background:#2b2542;color:#c5bcd8}
+@media(max-width:640px){
+  .courseView{padding:12px 12px 40px}
+  .cursoCab{flex-direction:column;gap:12px}
+  .cursoProg{flex:0 0 auto;width:100%;align-items:flex-start;text-align:left}
+}
+
+/* Catálogo de cursos (sólo lo usa Trail, pero vive con el resto del curso) */
+.cursoCard{background:#fff;border:1px solid var(--line,#e2ddf0);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:7px;cursor:pointer;box-shadow:0 1px 4px rgba(28,20,48,.04);transition:border-color .15s,box-shadow .15s}
+.cursoCard:hover{border-color:#cdbcf0;box-shadow:0 6px 20px rgba(70,45,120,.10)}
+.cursoCardTop{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+.cursoCardTop strong{font-size:14.5px;letter-spacing:-.3px;line-height:1.3}
+.cursoCardPct{font-size:15px;font-weight:750;color:#5b3f8f;flex:0 0 auto}
+.cursoCardDesc{margin:0;font-size:12.3px;color:var(--muted,#6b6478);line-height:1.45}
+.cursoCardMeta{font-size:11px;color:var(--muted,#6b6478);letter-spacing:.2px}
+.cursoVacioFila{display:flex;gap:8px;flex-wrap:wrap}
+[data-theme="dark"] .cursoCard{background:#1c1927;border-color:#332e45;box-shadow:none}
+[data-theme="dark"] .cursoCard:hover{border-color:#4a3f6b}
+[data-theme="dark"] .cursoCardPct{color:#c8b8ee}
+
+.cursoFuente{display:inline-block;margin-top:6px;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted,#6b6478)}

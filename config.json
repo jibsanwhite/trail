@@ -2,7 +2,7 @@
   "format": "trail/1",
   "name": "Trail",
   "tagline": "Tablero de proyectos en formato trail/1",
-  "version": "0.30.0",
+  "version": "0.31.0",
   "features": [
     {
       "id": "pizarra",
@@ -221,6 +221,15 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.31.0",
+      "items": [
+        "**Visor de curso compartido** (`curso.js` + `curso.css`): la vista de curso sale de `board.js` y la usan igual la web de Trail y la pestaña del panel; si una página vieja no lo trae, se pide su copia publicada y la vista no se queda en blanco.",
+        "**Catálogo con rutas de reserva**: manifiesto al lado, copia en la raíz del panel, API de cursos y lista de tableros, en ese orden. La vista dice de dónde salió la lista.",
+        "**Materias y tipo** (`materia`, `tipo`): dos ejes separados para clasificar un curso, validados y editables desde la barra lateral; el catálogo del panel filtra por ambos y por estado.",
+        "Catálogo del panel a escala: filas compactas, buscador y filtros desde ocho cursos, orden por avance, tamaño o nombre."
+      ]
+    },
     {
       "version": "0.30.0",
       "items": [

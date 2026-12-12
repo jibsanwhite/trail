@@ -116,6 +116,12 @@ el día: *¿qué puedo hacer ahora y qué me está frenando?*
   `file:ruta` (existe el archivo o la evidencia), `ai:regla` (lo evalúa una IA),
   `quiz:id` (cuestionario) o `manual` (lo marcas tú). Sirve para cualquier
   materia: el mismo motor vale para ciberseguridad, electricidad o idiomas.
+- **Materias y tipo** clasifican el curso sin tocar el JSON: el botón de la barra
+  lateral guarda `materia` (de qué va: seguridad, web, redes…) y `tipo` (ruta
+  completa, una destreza, desde cero, buenas prácticas). El catálogo del panel
+  filtra por los dos ejes y por estado, y ordena por avance, tamaño o nombre.
+  La materia se normaliza sola: mayúsculas, tildes y espacios se convierten en
+  etiquetas en minúscula con guiones.
 - **Roadmap** es una **línea del tiempo serpenteante**: cada etapa es un punto
   numerado con su recuento y su avance, unidos por un trazo recto que, al llegar al
   borde, da la vuelta y sigue en sentido contrario. Al tocar un punto, debajo se
