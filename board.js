@@ -112,6 +112,37 @@ function syncLabel(){
   if(server.conflict){b.textContent='Cambios en el servidor';if(s)s.title='Otra persona o una IA guardó este tablero después de tu último cambio. Recarga para ver la versión del servidor.';return}
   b.textContent='Guardado en el servidor';if(s)s.title='El tablero se guarda en el mismo archivo que lee el servidor MCP.';
 }
+
+// Un curso reconstruido desde el manifiesto (solo lectura).
+async function modeloDesdeManifiesto(clave){
+  const rutas=['cursos.json','../cursos.json','api/cursos'];
+  let curso=null;
+  for(const ruta of rutas){
+    try{
+      const r=await fetch(ruta,{cache:'no-store'});
+      if(!r.ok)continue;
+      const d=await r.json();
+      curso=(d.cursos||[]).find(c=>c.key===clave);
+      if(curso)break;
+    }catch{}
+  }
+  if(!curso||!Array.isArray(curso.nodes)||!curso.nodes.length)return null;
+  const nodos=curso.nodes.map((n,i)=>({
+    id:n.id,title:n.title||n.id,type:'task',status:n.status||'idea',
+    progress:(n.progress===null||n.progress===undefined)?null:n.progress,
+    owner:'',notes:'',links:[],kind:n.kind||'',verify:n.verify||'',
+    x:40+(i%5)*230,y:40+Math.floor(i/5)*150,
+  }));
+  const aristas=(curso.edges||[]).map((e,i)=>({id:e.id||('m'+i),from:e.from,to:e.to,label:''}));
+  const m={format:'trail/1',key:clave,mode:'course',title:curso.title||clave,description:curso.description||'',
+    nodes:nodos,edges:aristas,materia:curso.materia||[],tipo:curso.tipo||''};
+  return validModel(m)?m:null;
+}
+function marcarSoloLectura(){
+  const b=$('saveLabel'),st=$('saveState');
+  if(b)b.textContent='Solo lectura';
+  if(st)st.title='Este curso vive en la carpeta privada del panel. Esta copia del sitio sólo tiene su estructura, así que se puede leer pero no guardar. Ábrelo desde el panel para editarlo.';
+}
 async function loadBoard(){
   // 0) Servidor: si el panel expone la API, él manda (una sola copia).
   try{
@@ -131,6 +162,13 @@ async function loadBoard(){
   try{
     const r=await fetch(BOARD_PATH,{cache:'no-store'});
     if(r.ok){const data=await r.json();if(validModel(data)){model=data;render();readableFit();cargado=true;syncLabel();return}}
+  }catch{}
+  // 2b) Manifiesto de cursos. Un curso vive en la carpeta privada del panel, así
+  //     que en una copia estática (o sin sesión) no está en boards/. El manifiesto
+  //     trae su estructura: con eso la vista de curso funciona igual, en solo lectura.
+  try{
+    const m=await modeloDesdeManifiesto(BOARD_KEY);
+    if(m){model=m;render();readableFit();cargado=false;marcarSoloLectura();return}
   }catch{}
   // 3) Semilla incrustada. Si la página está hecha para ESE tablero (el caso de
   //    la copia de un solo archivo), es una carga legítima y se puede guardar.
@@ -1112,6 +1150,12 @@ function cargarVisor(alTerminar){
 function courseDraw(){
   const cont=$('courseWrap');if(!cont)return;
   if(model.mode!=='course'){
+    // Si se pidió un tablero y lo que hay cargado es otro, no se disfraza de
+    // catálogo: se dice, porque eso significa que ese tablero no se pudo leer.
+    if(BOARD_KEY&&model.key&&model.key!==BOARD_KEY){
+      cont.replaceChildren(el('div','pend','No se pudo leer «'+BOARD_KEY+'» en esta copia del sitio; se ve el último tablero cargado ('+model.key+'). Recarga o ábrelo desde el panel.'));
+      return;
+    }
     // Una dirección, un significado: si no es curso, esto es el catálogo.
     try{history.replaceState(null,'','?view=cursos')}catch{}
     cursoCatalogo(cont,true);return;

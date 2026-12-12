@@ -1,6 +1,6 @@
 {
   "name": "trail",
-  "version": "0.31.0",
+  "version": "0.31.1",
   "description": "Tablero de proyectos en formato trail/1: mapas JSON con nodos, estados y dependencias, análisis determinista y servidor MCP. Sin cuentas, sin permisos, sin servidor propio: archivos estáticos y Git como fuente de verdad.",
   "license": "MIT",
   "main": "analyze.js",
