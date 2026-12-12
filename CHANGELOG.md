@@ -1,5 +1,13 @@
 # Cambios
 
+## 0.31.1 — 2026-12-12
+
+- La vista de curso no depende de poder leer el tablero: si la copia del sitio no
+  lo tiene (los cursos viven en la carpeta privada) o no hay sesión, su estructura
+  se reconstruye desde el manifiesto y se abre en **solo lectura**.
+- Si se pide un tablero y lo cargado es otro, la vista lo dice en lugar de mostrar
+  el catálogo como si fuera el curso.
+
 ## 0.31.0 — 2026-12-12
 
 - **Visor de curso compartido** (`curso.js` + `curso.css`): la vista de curso se

@@ -2,7 +2,7 @@
   "format": "trail/1",
   "name": "Trail",
   "tagline": "Tablero de proyectos en formato trail/1",
-  "version": "0.31.0",
+  "version": "0.31.1",
   "features": [
     {
       "id": "pizarra",
@@ -221,6 +221,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.31.1",
+      "items": [
+        "La vista de curso ya no depende de poder leer el tablero: si la copia del sitio no lo tiene (curso en la carpeta privada) o no hay sesión, la estructura se reconstruye desde el manifiesto y se abre en **solo lectura**.",
+        "Si se pide un tablero y lo cargado es otro, la vista lo dice en vez de disfrazarse de catálogo de cursos."
+      ]
+    },
     {
       "version": "0.31.0",
       "items": [
