@@ -2,7 +2,7 @@
   "format": "trail/1",
   "name": "Trail",
   "tagline": "Tablero de proyectos en formato trail/1",
-  "version": "0.31.1",
+  "version": "0.32.0",
   "features": [
     {
       "id": "pizarra",
@@ -221,6 +221,16 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.32.0",
+      "items": [
+        "**Incubadora**: las ideas aparcadas dejan de vivir en la memoria del agente. Tablero propio con fecha, `next` (próximo paso), `keywords` y `origen`; se abre con un botón junto a la papelera y no aparece en la lista de tableros.",
+        "Campos nuevos validados en `analyze.js` y aceptados por el núcleo MCP; la tarjeta muestra el próximo paso y las palabras clave.",
+        "La **Guía** deja de ser una vista más: pasa a botón propio en la cabecera, con su estado activo.",
+        "La guía se reordena y **se numera sola**: una prueba exige apartados `## N.` correlativos desde 1, sin saltos ni repetidos.",
+        "`tests/bindings.test.mjs`: toda referencia `$('id')` del guion debe existir en el HTML, o el script se corta y la pizarra queda vacía."
+      ]
+    },
     {
       "version": "0.31.1",
       "items": [

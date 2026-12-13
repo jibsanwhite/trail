@@ -1,0 +1,38 @@
+{
+  "format": "trail/proceso/2",
+  "key": "revision-incubadora",
+  "title": "Revisión de la incubadora",
+  "description": "Repaso periódico de las ideas aparcadas: lo que ya tiene cuerpo se promueve a tablero, lo que sigue esperando se anota y lo que ya no interesa va a la papelera con su motivo.",
+  "owner": "Admin",
+  "every": "semanal",
+  "input": "Lista de casillas de la incubadora con su último repaso (rev).",
+  "output": "Ideas promovidas a tablero, ideas con próximo paso actualizado y descartes con motivo.",
+  "requires": [
+    "Incubadora de ideas y promoción automática a tableros"
+  ],
+  "phases": [
+    {
+      "name": "Pasos",
+      "steps": [
+        {
+          "text": "Abrir la incubadora y ordenar por fecha de último repaso, de lo más viejo a lo más nuevo."
+        },
+        {
+          "text": "Para cada idea: ¿sigue interesando? Si no, a la papelera con el motivo escrito."
+        },
+        {
+          "text": "Si sigue interesando y ya tiene más de cinco pasos con cuerpo, promoverla a tablero."
+        },
+        {
+          "text": "Si sigue esperando, actualizar su próximo paso y refrescar la fecha de repaso."
+        },
+        {
+          "text": "Añadir las ideas nuevas que aparecieron en la semana y no tienen tablero."
+        },
+        {
+          "text": "Comprobar que ninguna idea de la incubadora sigue además en la memoria del agente."
+        }
+      ]
+    }
+  ]
+}

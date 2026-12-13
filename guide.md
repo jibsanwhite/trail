@@ -2,26 +2,7 @@
 
 Trail es un tablero de proyecto en un solo archivo: casillas conectadas por flechas, estados, avance y un análisis determinista. No hay cuentas ni servidor propio; el mapa es un JSON (`trail/1`) y todo cambio se guarda en este navegador.
 
-> Esta guía vive dentro de la herramienta (pestaña **Guía**), se lee de `guide.md` y se actualiza con cada versión. Si una función nueva no aparece aquí, la prueba `tests/guia.test.mjs` falla: esa es la garantía de que la guía no se queda atrás.
-
-## Borrar sin perder
-
-Nada se borra de verdad. Lo que quitas de un tablero va a **su papelera**, que vive
-dentro del propio archivo del tablero: viaja con él y se respalda con él. Las
-conexiones de la casilla se guardan en su entrada y vuelven si la recuperas.
-
-- **Punto rojo en la papelera**: si hay algo sin revisar desde la última vez que
-  la abriste, el icono muestra un contador rojo. Al abrirla se apaga.
-- **Recuperar**: devuelve la casilla al tablero con sus conexiones.
-- **Como variante**: la saca de la papelera y la guarda como **camino aparcado**.
-  No cuenta para el avance ni aparece en la pizarra, pero conserva sus conexiones
-  y se puede devolver al tablero cuando convenga. Sirven para no perder una vía
-  descartada y poder replantearla más adelante.
-- **Borrar del todo**: lo único que elimina de verdad, y siempre a mano.
-
-La regla vale también para las conexiones MCP: `borrar_casilla` manda a la
-papelera y quitar una dependencia archiva la conexión. Ninguna herramienta del
-servidor borra de forma definitiva.
+> Esta guía vive dentro de la herramienta (botón **Guía** de la cabecera), se lee de `guide.md` y se actualiza con cada versión. Si una función nueva no aparece aquí, la prueba `tests/guia.test.mjs` falla: esa es la garantía de que la guía no se queda atrás.
 
 ## 1. Abrir un mapa
 
@@ -31,7 +12,7 @@ servidor borra de forma definitiva.
 
 ## 2. Buscar casillas
 
-La lupa está a la izquierda de las vistas, junto a **Pizarra**, **Tabla** y **Guía**.
+La lupa y los botones de **Guía** e **Incubadora** están a la derecha de la cabecera, junto al de tema y la papelera.
 
 - Busca en **título, notas y responsable** del tablero abierto, sin importar mayúsculas ni acentos, y con varias palabras a la vez.
 - Cada resultado muestra el tipo, el título y el estado. Al elegirlo, la pizarra va a esa casilla y abre su editor.
@@ -70,7 +51,26 @@ En el panel lateral, bajo **Tablero**, el botón **Borrar tablero** elimina el t
 - Si solo vivía en el navegador (creado o importado aquí), desaparece del todo. No hay vuelta atrás desde la herramienta: si lo quieres conservar, expórtalo antes.
 - Al borrarlo, la herramienta abre otro tablero disponible.
 
-## 6. Verificar una casilla de repositorio en GitHub
+## 6. Borrar sin perder
+
+Nada se borra de verdad. Lo que quitas de un tablero va a **su papelera**, que vive
+dentro del propio archivo del tablero: viaja con él y se respalda con él. Las
+conexiones de la casilla se guardan en su entrada y vuelven si la recuperas.
+
+- **Punto rojo en la papelera**: si hay algo sin revisar desde la última vez que
+  la abriste, el icono muestra un contador rojo. Al abrirla se apaga.
+- **Recuperar**: devuelve la casilla al tablero con sus conexiones.
+- **Como variante**: la saca de la papelera y la guarda como **camino aparcado**.
+  No cuenta para el avance ni aparece en la pizarra, pero conserva sus conexiones
+  y se puede devolver al tablero cuando convenga. Sirven para no perder una vía
+  descartada y poder replantearla más adelante.
+- **Borrar del todo**: lo único que elimina de verdad, y siempre a mano.
+
+La regla vale también para las conexiones MCP: `borrar_casilla` manda a la
+papelera y quitar una dependencia archiva la conexión. Ninguna herramienta del
+servidor borra de forma definitiva.
+
+## 7. Verificar una casilla de repositorio en GitHub
 
 Las casillas de tipo **Repositorio** con un enlace de `github.com` se pueden contrastar con la realidad.
 
@@ -79,7 +79,7 @@ Las casillas de tipo **Repositorio** con un enlace de `github.com` se pueden con
 - Desde el servidor alcanza también los repositorios **privados** y no gasta el límite de la API pública: `npm run verificar` (o `node tools/verificar-github.mjs`). Recorre todas las casillas `repo` de la carpeta de datos y dice qué casilla apunta a cada repositorio.
 - Todo es **solo lectura**: no escribe en GitHub ni cambia el tablero. Lo que se envía es el nombre del repositorio, nada más.
 
-## 7. Respaldo de los tableros
+## 8. Respaldo de los tableros
 
 Los tableros viven en archivos; conviene copiarlos de vez en cuando.
 
@@ -94,7 +94,7 @@ Los tableros viven en archivos; conviene copiarlos de vez en cuando.
 - **Respaldo cifrado**: si los tableros llevan cifras o datos de clientes, el respaldo conviene cifrarlo antes de sacarlo. La receta completa está en `docs/respaldo-cifrado.md`: restic cifra en el equipo y sube a Drive (o a S3, B2, SFTP) usando rclone como transporte, así el servicio solo guarda bloques ilegibles. Conserva la contraseña del repositorio: sin ella no hay recuperación. Trail no incluye ese motor ni guarda la contraseña, a propósito.
 - El respaldo es un archivo JSON normal: si algún día quieres volver atrás, se abre y se copia el tablero que interese a `boards/`.
 
-## 8. Las vistas: Hoy, Pizarra, Tabla, Kanban, Guía y Procesos
+## 9. Las vistas: Hoy, Pizarra, Tabla, Kanban y Procesos (y la Guía aparte)
 
 Trail abre siempre en **Hoy**, porque esa es la pregunta que se hace al empezar
 el día: *¿qué puedo hacer ahora y qué me está frenando?*
@@ -122,6 +122,13 @@ el día: *¿qué puedo hacer ahora y qué me está frenando?*
   filtra por los dos ejes y por estado, y ordena por avance, tamaño o nombre.
   La materia se normaliza sola: mayúsculas, tildes y espacios se convierten en
   etiquetas en minúscula con guiones.
+- **Guía** tampoco es una vista del tablero: se abre con su botón en la cabecera,
+  junto al buscador, y explica lo que existe y lo que se acaba de añadir.
+- **Incubadora** no es un tablero más: se abre con su propio botón, junto a la
+  papelera. Guarda las ideas que tienen cuerpo y no se están trabajando, con
+  fecha, **próximo paso** y **palabras clave** para encontrarlas. Se revisa cada
+  semana; lo que crece se promueve a tablero y lo que ya no interesa va a la
+  papelera con su motivo. No aparece en la lista de tableros a propósito.
 - **Roadmap** es una **línea del tiempo serpenteante**: cada etapa es un punto
   numerado con su recuento y su avance, unidos por un trazo recto que, al llegar al
   borde, da la vuelta y sigue en sentido contrario. Al tocar un punto, debajo se
@@ -160,7 +167,7 @@ su fecha y un botón **Restaurar**. Vive en este navegador, así que el archivo 
 tablero sigue siendo pequeño y portable; para llevarlo a otro equipo, exporta el
 tablero.
 
-## 8. Procesos del negocio
+## 10. Procesos del negocio
 
 Muchos negocios tienen un objetivo claro y, además, rutinas que se repiten cada día o cada semana. La pestaña **Procesos** guarda esos procedimientos para que no vivan en la cabeza de nadie.
 
@@ -175,7 +182,7 @@ Muchos negocios tienen un objetivo claro y, además, rutinas que se repiten cada
 - Por eso, en la ventana de la casilla aparece el bloque **Proceso** con su nombre y un botón **Actualizar desde el proceso**: añade los pasos que el estándar haya ganado y respeta los ya marcados, sin duplicar ninguno.
 - Los procesos del repositorio viven en `processes/` como archivos JSON; los creados desde una casilla viven en este navegador y se marcan como «Creado aquí», con **Descargar JSON** para llevarlos a `processes/` y **Quitar** para borrarlos.
 
-## 9. Crear casillas
+## 11. Crear casillas
 
 Cada casilla es una Idea, una Tarea o un Repositorio.
 
@@ -187,14 +194,14 @@ También puedes hacer doble clic en una zona vacía de la pizarra para crear una
 
 Una casilla puede llevar su propia lista de **subpasos** cuando el trabajo es uno solo pero tiene partes: se editan en la ventana de la casilla y no hace falta convertirlos en casillas nuevas.
 
-## 10. Mover, redimensionar y conectar
+## 12. Mover, redimensionar y conectar
 
 - **Mover:** arrastra la casilla. Las flechas se recalculan en cada movimiento y siempre se apoyan en el borde real de la casilla: nunca quedan sueltas.
 - **Redimensionar:** arrastra el triángulo de la esquina inferior derecha. El tamaño se guarda en el mapa (`w` y `h`) y las conexiones siguen pegadas al borde.
 - **Conectar:** pulsa el punto lateral de una casilla y luego la casilla de destino. Con el botón **Conectar** de la barra inferior eliges primero el origen.
 - Una flecha `A → B` significa **A depende de B**. El sentido importa para el análisis.
 
-## 11. El menú de la casilla
+## 13. El menú de la casilla
 
 Mantén pulsada una casilla (o toca los tres puntos de su cabecera, o haz clic derecho) para abrir sus opciones:
 
@@ -204,7 +211,7 @@ Mantén pulsada una casilla (o toca los tres puntos de su cabecera, o haz clic d
 - **Abrir en ventana nueva** sus dependientes.
 - **Duplicar** o **eliminar** la casilla.
 
-## 12. Organizar el espacio
+## 14. Organizar el espacio
 
 El botón **Organizar** de la barra inferior ordena la pizarra sola, sin mover nada a mano:
 
@@ -214,7 +221,7 @@ El botón **Organizar** de la barra inferior ordena la pizarra sola, sin mover n
 - Si el mapa es muy grande como para leerlo encuadrado, deja el zoom en un tamaño legible sobre el inicio del recorrido; **Encuadrar** sigue mostrando todo el mapa de golpe.
 - Es un cambio como cualquier otro: se guarda solo y se deshace con Deshacer.
 
-## 13. Editar una casilla en su ventana
+## 15. Editar una casilla en su ventana
 
 Cada casilla lleva un botón de **expandir** en su cabecera, junto a los tres puntos. La opción **abrir en ventana nueva** del menú hace lo mismo: abre `focus.html` con la casilla elegida y todas las que dependen de ella, directa o indirectamente, ordenadas por niveles y con sus flechas.
 
@@ -244,7 +251,7 @@ Cada casilla lleva un botón de **expandir** en su cabecera, junto a los tres pu
   - **Qué haría a continuación**: propuestas derivadas de esos mismos huecos, por ejemplo partir una idea en subtareas, registrar un bloqueo como casilla o desbloquear primero el paso que más arrastra.
   - **Copiar pregunta para la IA** arma un texto con el contexto completo de la casilla (estado, notas, enlaces, prerrequisitos, lo que desbloquea y el siguiente paso del grafo) para pegarlo en el chat de cualquier IA. Trail no llama a ninguna IA por su cuenta ni guarda claves: el análisis local es para decidir, el prompt es para consultar fuera.
 
-## 14. Proyectar el futuro de una casilla
+## 16. Proyectar el futuro de una casilla
 
 En el menú de la casilla, **Proyectar futuro** apaga el resto del mapa y deja a la vista solo el camino de esa casilla:
 
@@ -259,7 +266,7 @@ La proyección no cambia nada: es una lectura del grafo. El cálculo es determin
 
 **Cuando la casilla llega a su estado final**, la barra ofrece **Crear siguiente fase**: crea una casilla nueva conectada hacia atrás con la etiqueta «siguiente ciclo», la coloca debajo y pasa a proyectar esa fase nueva. Un final es el principio de la siguiente etapa, no un punto muerto.
 
-## 15. Editar una conexión
+## 17. Editar una conexión
 
 Toca una flecha para abrir **Editar conexión**:
 
@@ -273,11 +280,11 @@ El selector solo sugiere etiquetas: el formato `trail/1` sigue guardando la flec
 
 No se permiten conexiones duplicadas ni una casilla conectada consigo misma.
 
-## 16. La tabla
+## 18. La tabla
 
 La pestaña **Tabla** muestra todas las casillas en filas: tipo, estado, avance, responsable, enlaces y conexiones de salida. Tocar el título abre el editor; tocar una conexión abre el editor de esa flecha. A la derecha del título, el botón de **expandir** abre esa casilla en la ventana nueva, igual que en la pizarra.
 
-## 17. El análisis del mapa
+## 19. El análisis del mapa
 
 El panel **Análisis** de la barra lateral calcula, sin IA y sin red:
 
@@ -289,7 +296,7 @@ El panel **Análisis** de la barra lateral calcula, sin IA y sin red:
 
 Las reglas completas están en `analyze.js` y en `AI.md`.
 
-## 18. Exportar y compartir
+## 20. Exportar y compartir
 
 En **Exportar**:
 
@@ -297,7 +304,7 @@ En **Exportar**:
 - **Guía Markdown:** el mapa en texto, listo para pegar en una IA.
 - **HTML editable:** una copia autónoma de la pizarra con el mapa incrustado.
 
-## 19. Trabajar con IA (servidor MCP)
+## 21. Trabajar con IA (servidor MCP)
 
 El servidor `server.mjs` expone el mapa a un agente por MCP, con estas herramientas:
 
@@ -336,7 +343,7 @@ La configuración de un cliente remoto es la URL del proxy privado y el mismo to
 { "mcpServers": { "trail": { "url": "https://tu-equipo.ts.net/trail-mcp", "headers": { "Authorization": "Bearer <token>" } } } }
 ```
 
-## 20. Varias IA conectadas a la vez (MetaMCP)
+## 22. Varias IA conectadas a la vez (MetaMCP)
 
 El servidor de Trail habla MCP por stdio y no abre puertos: cada cliente lo lanza en local. Para que Claude, Codex, Gemini u otra IA usen el mismo Trail a la vez y con permisos distintos, se pone delante **MetaMCP**, un agregador de MCP con autenticación.
 
@@ -345,7 +352,7 @@ El servidor de Trail habla MCP por stdio y no abre puertos: cada cliente lo lanz
 - La configuración lista para copiar al VPS está en `mcp/`: `docker-compose.yml`, `example.env` y `trail-client.json`. Los pasos y las advertencias están en `docs/metamcp.md`.
 - El registro de auditoría de Trail sigue siendo la última palabra: aunque MetaMCP autentique, cada cambio queda en `boards/.audit.log` con el nombre del cliente, y se consulta con `historial_auditoria`.
 
-## 21. Atajos y detalles
+## 23. Atajos y detalles
 
 - `Ctrl`/`⌘` + rueda: zoom. Rueda o arrastre con la mano: desplazar.
 - Botón **Encuadrar** de la barra inferior: encuadra todas las casillas.
@@ -354,7 +361,7 @@ El servidor de Trail habla MCP por stdio y no abre puertos: cada cliente lo lanz
 - `Ctrl`/`⌘` + `Z` deshace; `Ctrl`/`⌘` + `Y` rehace. `Esc` cancela la conexión y cierra menús.
 - Los cambios se guardan solos en este navegador; usa **Exportar → JSON** para fijarlos en el repositorio.
 
-## 22. Automejora y versiones
+## 24. Automejora y versiones
 
 Esta guía no es un documento aparte: es una parte del producto y se autogestiona.
 
@@ -370,7 +377,7 @@ Trail también se modela a sí misma en el tablero `trail-evolution`: cada limit
 
 Cada publicación deja también una **etiqueta de Git** con la versión (`v0.15.0`, `v0.16.0`…) sobre el commit del lote, y la sube junto con él. La etiqueta es lo que permite volver atrás sin adivinar: `git checkout v0.15.0` te deja el repositorio exactamente como estaba en esa versión, y en GitHub aparece en **Tags** y en **Releases**. Sin etiqueta, una versión del `CHANGELOG` es solo un texto.
 
-## 23. Bitácora de la evolución
+## 25. Bitácora de la evolución
 
 Dentro de la pestaña **Guía**, debajo del texto, la herramienta pinta sola dos bloques que no se escriben a mano:
 

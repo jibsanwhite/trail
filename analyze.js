@@ -54,6 +54,22 @@
       }
     }
     if (model.tipo !== undefined && model.tipo !== '' && TIPOS.indexOf(model.tipo) < 0) problems.push('tipo no válido: ' + String(model.tipo));
+    // Campos de la incubadora: opcionales y con tope, para que un tablero no engorde.
+    var FECHAS = /^\d{4}-\d{2}-\d{2}$/;
+    (model.nodes || []).forEach(function (n) {
+      if (!isObj(n)) return;
+      if (n.keywords !== undefined) {
+        if (!Array.isArray(n.keywords)) problems.push('nodo ' + n.id + ': keywords debe ser una lista');
+        else if (n.keywords.length > 12) problems.push('nodo ' + n.id + ': keywords admite 12 como mucho');
+        else n.keywords.forEach(function (k) {
+          if (typeof k !== 'string' || !k.trim() || k.length > 32) problems.push('nodo ' + n.id + ': palabra clave no válida: ' + String(k));
+        });
+      }
+      if (n.next !== undefined && (typeof n.next !== 'string' || n.next.length > 240)) problems.push('nodo ' + n.id + ': next debe ser texto de hasta 240 caracteres');
+      if (n.origen !== undefined && (typeof n.origen !== 'string' || n.origen.length > 160)) problems.push('nodo ' + n.id + ': origen debe ser texto de hasta 160 caracteres');
+      if (n.rev !== undefined && (typeof n.rev !== 'string' || !FECHAS.test(n.rev))) problems.push('nodo ' + n.id + ': rev debe ser AAAA-MM-DD');
+      if (n.created !== undefined && (typeof n.created !== 'string' || !FECHAS.test(n.created))) problems.push('nodo ' + n.id + ': created debe ser AAAA-MM-DD');
+    });
     if (!isStr(model.title) || !model.title.trim() || model.title.length > 120) problems.push('title debe ser texto no vacío de hasta 120 caracteres');
     if (!Array.isArray(model.nodes)) problems.push('nodes debe ser una lista');
     if (!Array.isArray(model.edges)) problems.push('edges debe ser una lista');
