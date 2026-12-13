@@ -28,7 +28,8 @@ const shapes = {
   sun:'M12 4v2M12 18v2M4 12H2M22 12h-2M6 6 4.5 4.5M19.5 19.5 18 18M18 6l1.5-1.5M4.5 19.5 6 18M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
   columns:'M4 5h5v14H4zM15 5h5v14h-5z',
   check:'M4 12.5l5.2 5.2L20 6.8',
-  moon:'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z'
+  moon:'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z',
+  seed:'M12 21v-7M12 14c0-3.3-2.2-5.5-5.5-5.5 0 3.3 2.2 5.5 5.5 5.5ZM12 14c0-3.3 2.2-5.5 5.5-5.5 0 3.3-2.2 5.5-5.5 5.5Z'
 };
 function svgEl(tag,attrs={}){const e=document.createElementNS(SVG,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e}
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
@@ -197,9 +198,9 @@ function localBoards(){
 function mergeBoards(repo){
   const seen=new Set();
   const out=[];
-  for(const b of repo){if(!b||!b.key||seen.has(b.key))continue;seen.add(b.key);out.push(b)}
+  for(const b of repo){if(!b||!b.key||seen.has(b.key))continue;if(b.key==='incubadora')continue;seen.add(b.key);out.push(b)}
   for(const b of localBoards()){if(seen.has(b.key))continue;seen.add(b.key);out.push(b)}
-  if(!seen.has(BOARD_KEY))out.push({key:BOARD_KEY,title:model.title,local:true});
+  if(BOARD_KEY!=='incubadora'&&!seen.has(BOARD_KEY))out.push({key:BOARD_KEY,title:model.title,local:true});
   return out;
 }
 let repoBoardKeys=new Set();
@@ -591,7 +592,7 @@ function renderCard(n){const c=el('article','card');c.dataset.id=n.id;c.dataset.
     tag.title=done+' de '+n.steps.length+' subpasos hechos';
     head.insertBefore(tag,openBtn);
   }
-  const summary=el('p','summary',n.notes);const statusRow=el('div','statusRow');const pill=el('span','statusPill',statuses[n.status]||n.status);pill.dataset.status=n.status;statusRow.append(pill);if(Number.isFinite(n.progress)){const bar=el('span','progressBar');bar.append(el('span','progressFill'));bar.firstChild.style.width=Math.min(100,Math.max(0,n.progress))+'%';statusRow.append(bar,el('span','progressPct',Math.round(n.progress)+'%'))}if(stepsOn){c.classList.add('has-steps');c.append(head,el('h3',null,n.title),stepsBlock(n),statusRow)}else c.append(head,el('h3',null,n.title),summary,statusRow);
+  const summary=el('p','summary',n.notes);const statusRow=el('div','statusRow');const pill=el('span','statusPill',statuses[n.status]||n.status);pill.dataset.status=n.status;statusRow.append(pill);if(Number.isFinite(n.progress)){const bar=el('span','progressBar');bar.append(el('span','progressFill'));bar.firstChild.style.width=Math.min(100,Math.max(0,n.progress))+'%';statusRow.append(bar,el('span','progressPct',Math.round(n.progress)+'%'))}const extra=[];if(n.next)extra.push(el('p','cardNext','→ '+n.next));if(Array.isArray(n.keywords)&&n.keywords.length)extra.push(el('p','cardKeys',n.keywords.slice(0,6).join(' · ')));if(stepsOn){c.classList.add('has-steps');c.append(head,el('h3',null,n.title),stepsBlock(n),...extra,statusRow)}else c.append(head,el('h3',null,n.title),summary,...extra,statusRow);
   const foot=el('div','foot');if(n.links.length){const a=anchor(n.links[0]);if(a){a.prepend(icon('link'));foot.append(a)}if(n.links.length>1)foot.append(el('span',null,'+'+(n.links.length-1)))}if(n.owner){const o=el('span',null,n.owner);o.prepend(icon('person'));foot.append(o)}c.append(foot);
   for(const side of ['in','out']){const b=el('button','port '+side);b.type='button';b.title='Conectar '+n.title;b.setAttribute('aria-label',b.title);c.append(b)}const grip=el('span','resizeGrip');grip.title='Redimensionar';grip.setAttribute('aria-hidden','true');c.append(grip);c.classList.toggle('source',source===n.id);cards.set(n.id,c);return c}
 function nodeSize(n){const c=cards.get(n.id);const w=Number.isFinite(n.w)?n.w:(c?c.offsetWidth:W);const h=Number.isFinite(n.h)?n.h:(c?c.offsetHeight:H);return {w:w>0?w:W,h:h>0?h:H}}
@@ -1924,7 +1925,13 @@ function zoomTo(z,x,y){const old=camera.z;z=Math.max(.08,Math.min(2,z));camera.x
 function centerZoom(z){const p=center();zoomTo(z,p.x,p.y)}
 function setMode(m,id=null){mode=m;source=id;$('board').classList.toggle('hand',m==='hand');$('board').classList.toggle('connecting',m==='connect');for(const [b,value] of [['selectTool','select'],['handTool','hand'],['connectTool','connect']]){$(b).classList.toggle('active',m===value);$(b).setAttribute('aria-pressed',String(m===value))}$('hint').hidden=m!=='connect';$('hintText').textContent=id?'Toca la casilla de destino.':'Toca la casilla de origen.';for(const [i,c] of cards)c.classList.toggle('source',i===source);$('draftWire').setAttribute('visibility','hidden')}
 function linkNode(id){if(!source){setMode('connect',id);return}if(id===source){toast('Elige otra casilla como destino.');return}if(model.edges.some(e=>e.from===source&&e.to===id)){toast('Esta conexión ya existe.');return}const from=source;setMode('select');change(()=>model.edges.push({id:uid(),from,to:id,label:''}));toast('Conexión creada')}
-function switchView(v){view=v;setMode('select');closeNodeMenu();
+function switchView(v){
+  // Alias y red de seguridad: una vista que no existe dejaba la pantalla vacía.
+  const ALIAS={mapa:'ramas',tableros:'ramas',hoy:'hoy'};
+  v=ALIAS[v]||v;
+  const VALIDAS=['board','hoy','table','kanban','curso','cursos','roadmap','arbol','zonas','ramas','guide','processes'];
+  if(!VALIDAS.includes(v))v='hoy';
+  view=v;setMode('select');closeNodeMenu();
   $('canvasArea').hidden=v!=='board';
   $('tableView').hidden=v!=='table';
   $('guideView').hidden=v!=='guide';
@@ -1936,7 +1943,7 @@ function switchView(v){view=v;setMode('select');closeNodeMenu();
   if($('zonasView'))$('zonasView').hidden=v!=='zonas';
   if($('mapaView'))$('mapaView').hidden=v!=='ramas';
   if($('processView'))$('processView').hidden=v!=='processes';
-  for(const [b,t] of [['viewToday','hoy'],['viewBoard','board'],['viewTable','table'],['viewKanban','kanban'],['viewCurso','curso'],['viewRoadmap','roadmap'],['viewArbol','arbol'],['viewZonas','zonas'],['viewRamas','ramas'],['viewGuide','guide'],['viewProcesses','processes']]){
+  for(const [b,t] of [['viewToday','hoy'],['viewBoard','board'],['viewTable','table'],['viewKanban','kanban'],['viewCurso','curso'],['viewRoadmap','roadmap'],['viewArbol','arbol'],['viewZonas','zonas'],['viewRamas','ramas'],['guiaBtn','guide'],['viewProcesses','processes']]){
     const btn=$(b);if(!btn)continue;btn.classList.toggle('active',t===v);btn.setAttribute('aria-pressed',String(t===v));
   }
   const enMenu=['table','kanban','curso','cursos','roadmap','arbol','zonas','ramas','guide','processes'].includes(v);
@@ -2117,7 +2124,7 @@ if($('themeBtn')){
 if($('viewArbol'))$('viewArbol').onclick=()=>switchView('arbol');
 if($('viewZonas'))$('viewZonas').onclick=()=>switchView('zonas');
 if($('viewRamas'))$('viewRamas').onclick=()=>switchView('ramas');
-if($('zonasUp'))$('zonasUp').onclick=()=>{const w=$('zonasWorld');w.style.transform='';$('zonasUp').hidden=true;if($('zoomLabel'))$('zoomLabel').textContent='vista general'};$('viewTable').onclick=()=>switchView('table');$('viewGuide').onclick=()=>switchView('guide');if($('viewToday'))$('viewToday').onclick=()=>switchView('hoy');if($('viewKanban'))$('viewKanban').onclick=()=>switchView('kanban');if($('trashOpen'))$('trashOpen').onclick=abrirPapelera;if($('trashClose'))$('trashClose').onclick=()=>$('trashDialog').close();
+if($('zonasUp'))$('zonasUp').onclick=()=>{const w=$('zonasWorld');w.style.transform='';$('zonasUp').hidden=true;if($('zoomLabel'))$('zoomLabel').textContent='vista general'};$('viewTable').onclick=()=>switchView('table');if($('viewGuide'))$('viewGuide').onclick=()=>switchView('guide');if($('viewToday'))$('viewToday').onclick=()=>switchView('hoy');if($('viewKanban'))$('viewKanban').onclick=()=>switchView('kanban');if($('guiaBtn'))$('guiaBtn').onclick=()=>switchView('guide');if($('incubadoraBtn'))$('incubadoraBtn').onclick=()=>goBoard('incubadora');if($('trashOpen'))$('trashOpen').onclick=abrirPapelera;if($('trashClose'))$('trashClose').onclick=()=>$('trashDialog').close();
 $('fit').onclick=fitAll;$('organize').onclick=organize;$('stepsToggle').onclick=toggleSteps;$('plus').onclick=()=>centerZoom(camera.z*1.25);$('minus').onclick=()=>centerZoom(camera.z/1.25);$('zoomNum').onclick=()=>centerZoom(1);
 $('undo').onclick=()=>undoRedo(false);$('redo').onclick=()=>undoRedo(true);
 

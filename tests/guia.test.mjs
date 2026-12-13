@@ -70,6 +70,20 @@ describe('guía integrada', () => {
     assert.ok(!/const x1=a\.x\+\(dir===1\?W\+5:-5\)/.test(board), 'la geometría volvió a las constantes fijas');
   });
 
+  test('los apartados de la guía van numerados del 1 en adelante, sin saltos ni repetidos', () => {
+    // Garantía estructural: reordenar a mano dejaba apartados sueltos arriba y
+    // dos «8». Con esto, un cambio de orden sin renumerar falla en las pruebas.
+    const heads = guide.split('\n').filter((l) => l.startsWith('## '));
+    assert.ok(heads.length >= 15, `se esperaban al menos 15 apartados y hay ${heads.length}`);
+    const numeros = heads.map((h) => {
+      const m = /^## (\d+)\. \S/.exec(h);
+      assert.ok(m, `apartado sin número: ${h}`);
+      return Number(m[1]);
+    });
+    const esperado = numeros.map((_, i) => i + 1);
+    assert.deepEqual(numeros, esperado, `la numeración de la guía no es correlativa: ${numeros.join(', ')}`);
+  });
+
   test('el registro de versiones de la guía coincide con la versión', () => {
     assert.ok(Array.isArray(cfg.changelog) && cfg.changelog.length, 'config.json sin changelog');
     assert.equal(cfg.changelog[0].version, cfg.version);

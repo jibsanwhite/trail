@@ -1,5 +1,17 @@
 # Cambios
 
+## 0.32.0 — 2026-12-13
+
+- **Incubadora**: las ideas aparcadas salen de la memoria del agente y pasan a un
+  tablero propio, con `next`, `keywords`, `origen` y `rev`. Se abre con un botón
+  junto a la papelera y no se lista como un tablero más.
+- Campos nuevos validados en `analyze.js` y aceptados por el núcleo MCP; la tarjeta
+  enseña el próximo paso y las palabras clave.
+- La **Guía** deja de estar en el menú de vistas: botón propio en la cabecera, con
+  estado activo. Deja de mezclar documentación con vistas del tablero.
+- La guía se renumera de 1 a 25 y una prueba exige numeración correlativa.
+- `tests/bindings.test.mjs`: cada `$('id')` del guion debe existir en el HTML.
+
 ## 0.31.1 — 2026-12-12
 
 - La vista de curso no depende de poder leer el tablero: si la copia del sitio no

@@ -645,3 +645,13 @@ dialog{color:var(--ink);border:1px solid #d8d4df;border-radius:17px;box-shadow:0
 [data-theme="dark"] .dialogHint{background:#3a2226;border-color:#5b343a;color:#f0b3b3}
 
 /* La vista de curso vive en curso.css, compartida con el panel. */
+
+/* Próximo paso y palabras clave: lo que hace útil una casilla aparcada */
+.cardNext{margin:6px 0 0;font-size:12px;line-height:1.4;color:#5b3f8f}
+.cardKeys{margin:4px 0 0;font-size:10.5px;letter-spacing:.3px;text-transform:uppercase;color:var(--muted,#6b6478)}
+[data-theme="dark"] .cardNext{color:#c8b8ee}
+[data-theme="dark"] .cardKeys{color:#9c94ad}
+
+/* Botones de la cabecera que abren una vista (Guía) */
+.iconbtn.active{background:rgba(91,63,143,.14);color:#5b3f8f}
+[data-theme="dark"] .iconbtn.active{background:rgba(200,184,238,.18);color:#c8b8ee}
