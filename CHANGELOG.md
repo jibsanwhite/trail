@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.32.1 — 2026-12-15
+
+- La guía describe `--drive` como lo que es: sube con la integración de Drive del
+  equipo (cuenta de servicio o token OAuth con escritura), comprueba tamaño y md5
+  del archivo subido y deja la copia en el servidor si no hay integración.
+
 ## 0.32.0 — 2026-12-13
 
 - **Incubadora**: las ideas aparcadas salen de la memoria del agente y pasan a un

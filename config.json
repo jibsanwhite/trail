@@ -2,7 +2,7 @@
   "format": "trail/1",
   "name": "Trail",
   "tagline": "Tablero de proyectos en formato trail/1",
-  "version": "0.32.0",
+  "version": "0.32.1",
   "features": [
     {
       "id": "pizarra",
@@ -221,6 +221,12 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.32.1",
+      "items": [
+        "La guía describe `--drive` como lo que es: sube con la integración de Drive del equipo (cuenta de servicio o token OAuth), verifica tamaño y md5, y no guarda credenciales."
+      ]
+    },
     {
       "version": "0.32.0",
       "items": [
