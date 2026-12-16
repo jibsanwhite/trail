@@ -78,29 +78,39 @@ cliente IA ──HTTPS (Tailscale)──> MetaMCP :12008 ──stdio──> node
    Crea la cuenta de administración (Better Auth). No compartas esa cuenta con
    los clientes de IA: ellos usan claves de API.
 
-6. Registra Trail como servidor MCP de tipo **STDIO**, dos veces:
+6. Registra Trail como servidor MCP de tipo **STDIO**, dos veces. Lo más rápido es el
+   botón **Import JSON** de la pantalla *MCP Servers*: pega el contenido de
+   `mcp/trail-servers.json` y pulsa Import (crea los dos de una vez). Si los haces a
+   mano, estos son los campos:
 
-   | Nombre | Comando | Argumentos | Variables |
-   |---|---|---|---|
-   | `trail` | `node` | `/trail/server.mjs` | `RUTA_BOARDS_DIR=/trail-datos`, `TRAIL_AGENT=metamcp` |
-   | `trail-lectura` | `node` | `/trail/server.mjs` | `RUTA_BOARDS_DIR=/trail-datos`, `TRAIL_AGENT=metamcp-lectura`, `TRAIL_MCP_READONLY=1` |
+   | Campo | `trail` | `trail-lectura` |
+   |---|---|---|
+   | Name | `trail` | `trail-lectura` |
+   | Type | STDIO | STDIO |
+   | Command | `node` | `node` |
+   | Arguments | `/trail/server.mjs` | `/trail/server.mjs` |
+   | Env (una por línea) | `RUTA_BOARDS_DIR=/trail-datos`<br>`TRAIL_AGENT=metamcp` | las dos anteriores y además<br>`TRAIL_MCP_READONLY=1` |
+   | Ownership | Private | Private |
 
    Los tableros que se usan en el día a día están en `/trail-datos` (la carpeta de datos
    privados, montada por el compose). `/trail/boards` es el repo público y solo tiene los
    de ejemplo: si apuntas ahí, el panel sale vacío y parece que MetaMCP no funciona.
 
-   El segundo es el mismo servidor en modo solo lectura: rechaza
-   `crear_mapa`, `crear_actualizar_casilla`, `cambiar_estado` y
-   `gestionar_dependencia`, y deja consultar y proyectar.
+   Al guardar, abre cada servidor y comprueba que conecta y lista las 10 herramientas.
 
-7. Crea un **namespace** con los dos servidores y dos **endpoints**:
+7. Crea **dos namespaces**, uno por servidor — no uno con los dos: un endpoint solo
+   puede apuntar a un namespace, así que para tener un endpoint de solo lectura y otro
+   de escritura hacen falta dos.
 
-   - `trail` → solo el servidor `trail` (lectura y escritura).
-   - `trail-lectura` → solo el servidor `trail-lectura`.
+   - Namespace `trail` → marca solo el servidor `trail` (lectura y escritura).
+   - Namespace `trail-lectura` → marca solo el servidor `trail-lectura`.
 
-   Activa la autenticación por clave de API en ambos endpoints y genera una
-   clave por cliente. La clave se muestra una sola vez; guárdala en el gestor
-   de contraseñas.
+   Después, en *Endpoints*, crea uno por namespace con el mismo nombre (`trail` y
+   `trail-lectura`), activa **API Key Authentication** en los dos y genera en
+   *API Keys* una clave por cliente (`sk_mt_…`). La clave se muestra una sola vez.
+   La clave identifica al cliente, pero **no está atada a un endpoint**: lo que limita
+   las herramientas es la URL, así que a una IA de solo consulta se le da únicamente la
+   URL `…/metamcp/trail-lectura/mcp`.
 
 8. Publica MetaMCP por Tailscale Serve en un puerto propio:
 

@@ -21,6 +21,9 @@ const IGNORAR_ARCHIVOS = new Set([
   'docs/prompt-muse.md',
   'proyectos.md',
   '.trail-release.json',
+  // Local y protegido por .gitignore (lo comprueba la prueba de más abajo):
+  // existe en cuanto alguien arranca MetaMCP con mcp/example.env.
+  'mcp/.env',
 ]);
 
 // Palabras y formas que jamás deben aparecer en el repositorio público.
