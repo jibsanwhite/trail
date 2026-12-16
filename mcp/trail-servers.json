@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "trail": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "/trail/server.mjs"
+      ],
+      "env": {
+        "RUTA_BOARDS_DIR": "/trail-datos",
+        "TRAIL_AGENT": "metamcp"
+      },
+      "description": "Trail: leer y escribir tableros (lectura y escritura)"
+    },
+    "trail-lectura": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "/trail/server.mjs"
+      ],
+      "env": {
+        "RUTA_BOARDS_DIR": "/trail-datos",
+        "TRAIL_AGENT": "metamcp-lectura",
+        "TRAIL_MCP_READONLY": "1"
+      },
+      "description": "Trail: solo consultar y proyectar (rechaza las herramientas de escritura)"
+    }
+  }
+}

@@ -1,5 +1,14 @@
 # Cambios
 
+## 0.32.3 — 2026-12-16
+
+- MetaMCP: los pasos del documento tenían un error — hace falta **dos namespaces**
+  (uno por servidor), porque un endpoint solo puede apuntar a un namespace. Se añade
+  `mcp/trail-servers.json` para importar los dos servidores STDIO con Import JSON.
+- `tests/privacidad.test.mjs` ignora `mcp/.env`: está en `.gitignore` y otra prueba
+  comprueba esa regla; si no, las pruebas fallaban en cualquier copia que hubiera
+  arrancado MetaMCP.
+
 ## 0.32.2 — 2026-12-15
 
 - MetaMCP: el compose monta también la carpeta de datos privados en `/trail-datos`

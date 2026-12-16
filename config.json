@@ -2,7 +2,7 @@
   "format": "trail/1",
   "name": "Trail",
   "tagline": "Tablero de proyectos en formato trail/1",
-  "version": "0.32.2",
+  "version": "0.32.3",
   "features": [
     {
       "id": "pizarra",
@@ -221,6 +221,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.32.3",
+      "items": [
+        "MetaMCP: se corrigen los pasos —van **dos namespaces**, uno por servidor, porque un endpoint solo apunta a uno— y se añade `mcp/trail-servers.json` para importar los dos servidores STDIO de una vez con el botón Import JSON.",
+        "La prueba de privacidad no se queja de `mcp/.env` (está en .gitignore y lo vigila otra prueba)."
+      ]
+    },
     {
       "version": "0.32.2",
       "items": [
