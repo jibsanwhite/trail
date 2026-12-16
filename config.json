@@ -2,7 +2,7 @@
   "format": "trail/1",
   "name": "Trail",
   "tagline": "Tablero de proyectos en formato trail/1",
-  "version": "0.32.3",
+  "version": "0.32.4",
   "features": [
     {
       "id": "pizarra",
@@ -221,6 +221,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.32.4",
+      "items": [
+        "MetaMCP corre como root dentro del contenedor (`user: \"0:0\"`): con el usuario de la imagen, los servidores STDIO no podían atravesar una carpeta de datos bajo `/root` y morían con Permission denied.",
+        "El script de arranque comprueba que el contenedor ve `/trail-datos` y lo avisa si no."
+      ]
+    },
     {
       "version": "0.32.3",
       "items": [

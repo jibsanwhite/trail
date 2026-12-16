@@ -140,6 +140,18 @@ cliente IA ──HTTPS (Tailscale)──> MetaMCP :12008 ──stdio──> node
     proyecto o en la configuración del usuario; en Gemini CLI y otros clientes,
     en su archivo equivalente.
 
+## Permisos de la carpeta de datos
+
+Los servidores STDIO leen los tableros de `/trail-datos`. Si esa carpeta vive en el host
+bajo `/root` (cuando el repo vive en el home de root), el usuario de
+la imagen de MetaMCP no puede atravesarla: `docker exec trail-metamcp ls /trail-datos`
+responde *Permission denied* y todos los servidores acaban en error. Por eso el compose
+arranca el contenedor con `user: "0:0"`. Comprobación rápida:
+
+```bash
+sudo docker exec trail-metamcp ls /trail-datos | head -3
+```
+
 ## Seguridad y auditoría
 
 - **Nunca** publiques el puerto `12008` en `0.0.0.0`. El compose ya lo fija a

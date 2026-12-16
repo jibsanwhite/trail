@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.32.4 — 2026-12-16
+
+- MetaMCP corre como root dentro del contenedor (`user: "0:0"`): con el usuario de
+  la imagen, los servidores STDIO no podían atravesar una carpeta de datos bajo
+  `/root` y morían con Permission denied al leer `/trail-datos`.
+- Documentado el síntoma y la comprobación (`docker exec trail-metamcp ls /trail-datos`).
+
 ## 0.32.3 — 2026-12-16
 
 - MetaMCP: los pasos del documento tenían un error — hace falta **dos namespaces**
