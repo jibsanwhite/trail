@@ -43,7 +43,8 @@ cliente IA ──HTTPS (Tailscale)──> MetaMCP :12008 ──stdio──> node
 
 2. Edita `mcp/.env`: cambia `POSTGRES_PASSWORD` y `BETTER_AUTH_SECRET`
    (`openssl rand -hex 32`). Si el repo no está en `/opt/trail`, ajusta
-   `TRAIL_HOST_DIR`. `mcp/.env` está ignorado por git; no lo subas.
+   `TRAIL_HOST_DIR` y `TRAIL_DATA_HOST_DIR` (por ejemplo `/srv/trail` y `/srv/trail-datos`).
+   `mcp/.env` está ignorado por git; no lo subas.
 
 3. Arranca los contenedores:
 
@@ -67,6 +68,11 @@ cliente IA ──HTTPS (Tailscale)──> MetaMCP :12008 ──stdio──> node
    ```bash
    ssh -L 12008:127.0.0.1:12008 usuario@tu-vps
    # y en el navegador: http://127.0.0.1:12008
+
+   Desde el móvil no hay túnel: publica primero con Tailscale Serve (paso 8) y abre
+   `https://<tu-vps>.tailXXXX.ts.net:8443` en el navegador del teléfono. Si Better Auth
+   rechaza el alta por el origen, pon `APP_URL=https://<tu-vps>.tailXXXX.ts.net:8443` en
+   `mcp/.env` y reinicia el contenedor.
    ```
 
    Crea la cuenta de administración (Better Auth). No compartas esa cuenta con
@@ -76,8 +82,12 @@ cliente IA ──HTTPS (Tailscale)──> MetaMCP :12008 ──stdio──> node
 
    | Nombre | Comando | Argumentos | Variables |
    |---|---|---|---|
-   | `trail` | `node` | `/trail/server.mjs` | `RUTA_BOARDS_DIR=/trail/boards`, `TRAIL_AGENT=metamcp` |
-   | `trail-lectura` | `node` | `/trail/server.mjs` | `RUTA_BOARDS_DIR=/trail/boards`, `TRAIL_AGENT=metamcp-lectura`, `TRAIL_MCP_READONLY=1` |
+   | `trail` | `node` | `/trail/server.mjs` | `RUTA_BOARDS_DIR=/trail-datos`, `TRAIL_AGENT=metamcp` |
+   | `trail-lectura` | `node` | `/trail/server.mjs` | `RUTA_BOARDS_DIR=/trail-datos`, `TRAIL_AGENT=metamcp-lectura`, `TRAIL_MCP_READONLY=1` |
+
+   Los tableros que se usan en el día a día están en `/trail-datos` (la carpeta de datos
+   privados, montada por el compose). `/trail/boards` es el repo público y solo tiene los
+   de ejemplo: si apuntas ahí, el panel sale vacío y parece que MetaMCP no funciona.
 
    El segundo es el mismo servidor en modo solo lectura: rechaza
    `crear_mapa`, `crear_actualizar_casilla`, `cambiar_estado` y

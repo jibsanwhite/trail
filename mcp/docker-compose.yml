@@ -46,6 +46,9 @@ services:
       # Trail se monta dentro para que MetaMCP pueda lanzar server.mjs por stdio.
       # Va en lectura y escritura: el servidor guarda los mapas y la auditoría.
       - ${TRAIL_HOST_DIR:-/opt/trail}:/trail
+      # Carpeta de datos privados (los tableros que de verdad se usan). Se monta
+      # aparte porque en el repo público las casillas privadas no viven en boards/.
+      - ${TRAIL_DATA_HOST_DIR:-/opt/trail-datos}:/trail-datos
 
 volumes:
   metamcp_pg:

@@ -1,5 +1,14 @@
 # Cambios
 
+## 0.32.2 — 2026-12-15
+
+- MetaMCP: el compose monta también la carpeta de datos privados en `/trail-datos`
+  y los servidores STDIO usan `RUTA_BOARDS_DIR=/trail-datos`; `/trail/boards` es el
+  repo público y solo trae los tableros de ejemplo.
+- `docs/metamcp.md`: el panel se puede abrir desde el móvil por Tailscale Serve
+  (puerto 8443) cuando no hay túnel SSH; si Better Auth rechaza el origen, `APP_URL`
+  con la URL https y reiniciar.
+
 ## 0.32.1 — 2026-12-15
 
 - La guía describe `--drive` como lo que es: sube con la integración de Drive del
