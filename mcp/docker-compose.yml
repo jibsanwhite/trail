@@ -27,6 +27,10 @@ services:
     image: ghcr.io/metatool-ai/metamcp:latest
     container_name: trail-metamcp
     restart: unless-stopped
+    # el contenedor tiene que poder leer la carpeta de datos privada,
+    # que en el host está bajo /root (solo root la atraviesa). Con el usuario de la
+    # imagen, los servidores STDIO mueren con EACCES al leer /trail-datos.
+    user: "0:0"
     depends_on:
       postgres:
         condition: service_healthy
