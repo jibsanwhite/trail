@@ -2,7 +2,7 @@
   "format": "trail/1",
   "name": "Trail",
   "tagline": "Tablero de proyectos en formato trail/1",
-  "version": "0.32.1",
+  "version": "0.32.2",
   "features": [
     {
       "id": "pizarra",
@@ -221,6 +221,13 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.32.2",
+      "items": [
+        "MetaMCP: el compose monta también la carpeta de datos privados (`/trail-datos`) y los servidores STDIO apuntan ahí con `RUTA_BOARDS_DIR`; `/trail/boards` es el repo público y solo trae los tableros de ejemplo.",
+        "La guía de MetaMCP explica cómo abrir el panel desde el móvil por Tailscale Serve (8443) cuando no hay túnel SSH."
+      ]
+    },
     {
       "version": "0.32.1",
       "items": [
